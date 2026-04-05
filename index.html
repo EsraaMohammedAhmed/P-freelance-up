@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelance-Up | Customer Success Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --purple:#4318ff;--purple-lt:#7c5cfc;--navy:#0b1437;--navy-lt:#111d4a;
+  --white:#f0f2ff;--gold:#f5a623;--green:#00d68f;--red:#ff3d71;
+  --yellow:#ffaa00;--cyan:#00cfde;--pink:#e040fb;--orange:#ff6d00;
+}
+html,body{height:100%;overflow:hidden;font-family:'Cairo',sans-serif;background:var(--navy);color:var(--white)}
+::selection{background:var(--purple);color:#fff}
+
+.deck{position:relative;width:100%;height:100%;overflow:hidden}
+.slide{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:40px 60px;
+  opacity:0;pointer-events:none;
+  transition:opacity .6s ease;
+  overflow-y:auto;
+}
+.slide.current{opacity:1;pointer-events:auto}
+
+.slide-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.slide-bg::after{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(67,24,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(67,24,255,.04) 1px,transparent 1px);
+  background-size:50px 50px;pointer-events:none;
+}
+.glow{position:absolute;border-radius:50%;filter:blur(100px);opacity:.25;pointer-events:none}
+
+.s-content{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .5s ease,transform .5s ease}
+.slide.current .reveal{opacity:1;transform:translateY(0)}
+.slide.current .reveal.d1{transition-delay:.1s}
+.slide.current .reveal.d2{transition-delay:.2s}
+.slide.current .reveal.d3{transition-delay:.3s}
+.slide.current .reveal.d4{transition-delay:.4s}
+.slide.current .reveal.d5{transition-delay:.5s}
+.slide.current .reveal.d6{transition-delay:.6s}
+
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;
+  color:var(--purple-lt);background:rgba(67,24,255,.1);padding:5px 14px;
+  border-radius:20px;border:1px solid rgba(67,24,255,.18);margin-bottom:14px}
+.tag .n{background:var(--purple);color:#fff;width:22px;height:22px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+
+.s-title{font-size:clamp(20px,2.8vw,34px);font-weight:900;line-height:1.4;margin-bottom:16px;
+  background:linear-gradient(135deg,#fff 30%,#c4b5fd);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text}
+
+.s-desc{font-size:clamp(12px,1.2vw,15px);line-height:1.9;color:rgba(240,242,255,.65);margin-bottom:16px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-top:14px}
+
+.card{padding:18px;border-radius:16px;background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+.card-title{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.card-body{font-size:11px;color:rgba(240,242,255,.55);line-height:1.8}
+
+.highlight-box{padding:20px;border-radius:16px;margin:12px 0;
+  border:1px solid rgba(67,24,255,.2);background:rgba(67,24,255,.06)}
+.highlight-box.gold{border-color:rgba(245,166,35,.2);background:rgba(245,166,35,.06)}
+.highlight-box.green{border-color:rgba(0,214,143,.2);background:rgba(0,214,143,.06)}
+.highlight-box.red{border-color:rgba(255,61,113,.2);background:rgba(255,61,113,.06)}
+.highlight-box.cyan{border-color:rgba(0,207,222,.2);background:rgba(0,207,222,.06)}
+.highlight-box.pink{border-color:rgba(224,64,251,.2);background:rgba(224,64,251,.06)}
+
+.stat-row{display:flex;gap:14px;margin:14px 0}
+.stat{flex:1;text-align:center;padding:14px;background:rgba(255,255,255,.03);
+  border-radius:12px;border:1px solid rgba(255,255,255,.05)}
+.stat-v{font-size:24px;font-weight:900;margin-bottom:4px}
+.stat-l{font-size:10px;color:rgba(240,242,255,.4)}
+
+.timeline{position:relative;padding-right:30px;margin-top:14px}
+.timeline::before{content:'';position:absolute;right:10px;top:0;bottom:0;width:2px;
+  background:linear-gradient(to bottom,var(--purple),var(--cyan))}
+.tl-item{position:relative;margin-bottom:16px;padding-right:24px}
+.tl-item::before{content:'';position:absolute;right:-24px;top:6px;width:12px;height:12px;
+  border-radius:50%;background:var(--purple);border:2px solid var(--cyan)}
+.tl-title{font-size:13px;font-weight:700;color:var(--cyan);margin-bottom:4px}
+.tl-desc{font-size:11px;color:rgba(240,242,255,.55);line-height:1.7}
+
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;
+  padding:3px 10px;border-radius:10px;margin:2px}
+.badge-purple{background:rgba(67,24,255,.15);color:var(--purple-lt)}
+.badge-green{background:rgba(0,214,143,.12);color:var(--green)}
+.badge-gold{background:rgba(245,166,35,.12);color:var(--gold)}
+.badge-red{background:rgba(255,61,113,.12);color:var(--red)}
+.badge-cyan{background:rgba(0,207,222,.12);color:var(--cyan)}
+.badge-pink{background:rgba(224,64,251,.12);color:var(--pink)}
+
+.chat-bubble{padding:16px 20px;border-radius:18px 18px 4px 18px;margin:8px 0;
+  font-size:12px;line-height:1.8;position:relative}
+.chat-csm{background:rgba(67,24,255,.1);border:1px solid rgba(67,24,255,.15);margin-left:40px}
+.chat-student{background:rgba(255,61,113,.08);border:1px solid rgba(255,61,113,.12);margin-right:40px}
+.chat-label{font-size:10px;font-weight:700;margin-bottom:6px}
+.chat-label.csm-label{color:var(--cyan)}
+.chat-label.student-label{color:var(--red)}
+
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{background:rgba(67,24,255,.15);color:var(--white);padding:10px 14px;text-align:right;font-weight:700}
+td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(240,242,255,.65)}
+tr:hover td{background:rgba(67,24,255,.04)}
+
+.flow-arrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0;flex-wrap:wrap}
+.flow-step{padding:10px 18px;border-radius:12px;font-size:11px;font-weight:700;
+  background:rgba(67,24,255,.1);border:1px solid rgba(67,24,255,.15);text-align:center}
+.flow-step.active{background:rgba(0,214,143,.12);border-color:rgba(0,214,143,.2);color:var(--green)}
+.arrow-icon{font-size:16px;color:var(--purple-lt)}
+
+.survey-q{padding:14px 18px;border-radius:14px;margin:10px 0;
+  background:rgba(0,207,222,.06);border:1px solid rgba(0,207,222,.12)}
+.survey-q .q-num{font-size:11px;font-weight:700;color:var(--cyan);margin-bottom:4px}
+.survey-q .q-text{font-size:12px;color:rgba(240,242,255,.7);line-height:1.7}
+
+.pain-point{padding:14px;border-radius:14px;margin:8px 0;
+  background:rgba(255,61,113,.06);border:1px solid rgba(255,61,113,.1)}
+.pain-title{font-size:12px;font-weight:700;color:var(--red);margin-bottom:6px}
+.pain-solution{font-size:11px;color:rgba(240,242,255,.55);line-height:1.7}
+
+.flist{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.flist li{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:rgba(240,242,255,.7);line-height:1.7}
+.fd{flex-shrink:0;width:24px;height:24px;border-radius:8px;display:flex;align-items:center;
+  justify-content:center;font-size:11px}
+.fd-p{background:rgba(67,24,255,.15);color:var(--purple-lt)}
+.fd-g{background:rgba(0,214,143,.12);color:var(--green)}
+.fd-y{background:rgba(245,166,35,.12);color:var(--gold)}
+.fd-c{background:rgba(0,207,222,.12);color:var(--cyan)}
+.fd-r{background:rgba(255,61,113,.1);color:var(--red)}
+
+/* Navigation */
+.nav{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100;
+  display:flex;align-items:center;gap:12px;background:rgba(11,20,55,.85);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  padding:8px 16px;border-radius:40px;border:1px solid rgba(67,24,255,.12)}
+.nb{width:36px;height:36px;border-radius:50%;border:1px solid rgba(67,24,255,.18);
+  background:rgba(67,24,255,.06);color:var(--white);cursor:pointer;display:flex;align-items:center;
+  justify-content:center;transition:all .25s;font-size:14px}
+.nb:hover:not(:disabled){background:var(--purple);border-color:var(--purple);transform:scale(1.08)}
+.nb:disabled{opacity:.25;cursor:default}
+.dots{display:flex;gap:4px}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.12);cursor:pointer;
+  transition:all .3s;border:none}
+.dot.on{background:var(--purple);width:20px;border-radius:7px;box-shadow:0 0 8px rgba(67,24,255,.4)}
+.ctr{font-size:11px;color:rgba(240,242,255,.35);font-weight:600;min-width:48px;text-align:center}
+.pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--cyan));
+  z-index:100;transition:width .45s ease;border-radius:0 2px 2px 0;width:0}
+
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(67,24,255,.12);
+  border:1px solid rgba(67,24,255,.2);padding:7px 18px;border-radius:26px;font-size:13px;
+  color:var(--purple-lt);font-weight:600;margin-bottom:20px}
+.hero-t{font-size:clamp(28px,4vw,50px);font-weight:900;line-height:1.15;margin-bottom:14px}
+.hero-t .hl{background:linear-gradient(135deg,var(--gold),#fbbf24);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(14px,1.6vw,18px);color:rgba(240,242,255,.55);line-height:1.8;max-width:600px;margin-bottom:20px;font-weight:300}
+
+.qbr-slide{padding:12px 16px;border-radius:12px;margin:6px 0;display:flex;gap:12px;align-items:flex-start;
+  background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04)}
+.qbr-num{flex-shrink:0;width:32px;height:32px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900}
+
+.partner-card{padding:18px;border-radius:16px;background:rgba(224,64,251,.04);
+  border:1px solid rgba(224,64,251,.12);text-align:center}
+.partner-icon{font-size:32px;margin-bottom:8px}
+.partner-title{font-size:13px;font-weight:700;color:var(--pink);margin-bottom:6px}
+.partner-desc{font-size:11px;color:rgba(240,242,255,.5);line-height:1.7}
+
+@media(max-width:900px){
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .slide{padding:24px 20px}
+}
+
+/* ====== Extra CSS from Presentation 1 - Illustrations ====== */
+.s-content-2col{position:relative;z-index:2;display:flex;align-items:center;gap:40px;width:100%;max-width:1200px;margin:0 auto}
+.s-text-col{flex:1;min-width:0}
+.s-illust{flex:0 0 340px;display:flex;justify-content:center;align-items:center}
+
+.orb{position:absolute;border-radius:50%;pointer-events:none;animation:orbF 6s ease-in-out infinite}
+@keyframes orbF{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-18px) scale(1.3)}}
+
+.il{position:relative;width:340px;height:340px}
+
+.detail-box{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.d-card{flex:1;min-width:180px;padding:14px 16px;border-radius:14px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  backdrop-filter:blur(8px)}
+.d-card-t{font-size:11px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.d-card-t .ico{font-size:14px}
+.d-card-b{font-size:12px;color:rgba(240,242,255,.55);line-height:1.7}
+.tech-lbl{color:var(--cyan)}.biz-lbl{color:var(--gold)}
+
+.stats{display:flex;gap:14px;margin-top:14px}
+.st{flex:1;text-align:center;padding:14px 10px;background:rgba(255,255,255,.03);
+  border-radius:12px;border:1px solid rgba(255,255,255,.05)}
+.st-v{font-size:24px;font-weight:900;margin-bottom:2px}
+.st-l{font-size:10px;color:rgba(240,242,255,.38);font-weight:600}
+
+/* --- Confused person illustration --- */
+.confused-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mon{width:200px;height:130px;background:linear-gradient(145deg,#1a2555,#0f1a3d);border-radius:14px;
+  border:2px solid rgba(67,24,255,.25);position:relative;
+  box-shadow:0 10px 36px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);
+  transform:perspective(500px) rotateY(-4deg) rotateX(4deg)}
+.mon-scr{position:absolute;inset:8px;background:rgba(67,24,255,.06);border-radius:8px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:8px}
+.qm{font-size:22px;font-weight:900;animation:qmF 2s ease-in-out infinite}
+@keyframes qmF{0%,100%{transform:translateY(0) rotate(0);opacity:.6}50%{transform:translateY(-7px) rotate(8deg);opacity:1}}
+.mon-stand{width:50px;height:20px;background:linear-gradient(to bottom,rgba(67,24,255,.25),rgba(67,24,255,.08));margin:0 auto;border-radius:0 0 6px 6px}
+.mon-base{width:80px;height:7px;background:rgba(67,24,255,.2);border-radius:3px;margin:0 auto}
+.pers{margin-top:12px;display:flex;flex-direction:column;align-items:center}
+.pers-h{width:36px;height:36px;background:linear-gradient(145deg,#c4b5fd,#7c5cfc);border-radius:50%;
+  box-shadow:inset -3px -3px 6px rgba(0,0,0,.18),0 3px 10px rgba(67,24,255,.25)}
+.pers-b{width:44px;height:46px;background:linear-gradient(145deg,#a78bfa,#6d28d9);border-radius:18px 18px 6px 6px;margin-top:3px}
+
+/* --- Dual screens --- */
+.dual-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px}
+.scr3d{width:140px;height:100px;background:linear-gradient(145deg,#1a2555,#0f1a3d);border-radius:12px;
+  border:2px solid rgba(67,24,255,.2);position:relative;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.scr3d:first-child{transform:perspective(400px) rotateY(10deg)}
+.scr3d:last-child{transform:perspective(400px) rotateY(-10deg)}
+.scr-in{position:absolute;inset:7px;border-radius:6px;background:rgba(67,24,255,.06);overflow:hidden}
+.scr-bar{height:3px;border-radius:2px;margin:5px 7px}
+.sync{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:2px;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:1px;z-index:2}
+.sync-d{position:absolute;width:7px;height:7px;background:var(--cyan);border-radius:50%;
+  top:50%;transform:translateY(-50%);animation:syncD 2s ease-in-out infinite}
+.sync-d:first-child{left:0}.sync-d:last-child{right:0;animation-delay:1s}
+@keyframes syncD{0%,100%{opacity:.3;transform:translateY(-50%) scale(.7)}50%{opacity:1;transform:translateY(-50%) scale(1.2)}}
+.scr-lbl{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);font-size:10px;
+  font-weight:700;color:var(--purple-lt);white-space:nowrap}
+
+/* --- Dashboard with Health Score --- */
+.dash-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.dboard{width:260px;background:rgba(26,37,85,.85);backdrop-filter:blur(12px);
+  border-radius:18px;border:1px solid rgba(67,24,255,.18);padding:18px;position:relative;
+  box-shadow:0 14px 44px rgba(0,0,0,.45);transform:perspective(500px) rotateY(-4deg) rotateX(2deg)}
+.db-alert{position:absolute;top:-12px;right:-8px;width:36px;height:36px;
+  background:linear-gradient(145deg,var(--red),#dc2626);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;
+  box-shadow:0 3px 12px rgba(255,61,113,.35);animation:alP 2s ease-in-out infinite;z-index:2}
+@keyframes alP{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.db-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.db-t{font-size:12px;font-weight:700;color:var(--white)}
+.db-badge{font-size:9px;padding:2px 8px;border-radius:8px;font-weight:600}
+.db-gauge{width:100%;height:90px;background:rgba(0,0,0,.18);border-radius:12px;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:center}
+.g-circle{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.g-inner{width:46px;height:46px;border-radius:50%;background:rgba(15,26,61,.9);
+  display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900}
+.db-bars{display:flex;gap:6px;align-items:flex-end;height:70px}
+.db-bar{flex:1;border-radius:5px 5px 0 0;animation:barG 1.5s ease-out forwards}
+@keyframes barG{to{height:var(--h)}}
+.db-row{display:flex;gap:6px;margin-top:8px}
+.db-mini{flex:1;padding:6px;background:rgba(255,255,255,.03);border-radius:8px;text-align:center}
+.db-mini-v{font-size:14px;font-weight:900}.db-mini-l{font-size:8px;color:rgba(240,242,255,.35)}
+
+/* --- Smart Cards (Platform tracker) --- */
+.cards-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.fc{width:150px;padding:16px;border-radius:16px;position:absolute;
+  box-shadow:0 10px 36px rgba(0,0,0,.35);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.06)}
+.fc-a{background:rgba(0,214,143,.1);top:10%;right:2%;transform:perspective(400px) rotateY(-8deg) rotateX(4deg);animation:fcF 5s ease-in-out infinite}
+.fc-p{background:rgba(255,170,0,.1);top:48%;left:0;transform:translateY(-50%) perspective(400px) rotateY(6deg) rotateX(-2deg);animation:fcF 5s ease-in-out infinite 1.6s}
+.fc-r{background:rgba(255,61,113,.1);bottom:8%;right:12%;transform:perspective(400px) rotateY(-4deg) rotateX(-4deg);animation:fcF 5s ease-in-out infinite 3.2s}
+@keyframes fcF{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.fc-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:14px;margin-bottom:8px}
+.fc-badge.bg{background:rgba(0,214,143,.18);color:var(--green)}
+.fc-badge.by{background:rgba(255,170,0,.18);color:var(--yellow)}
+.fc-badge.br{background:rgba(255,61,113,.18);color:var(--red)}
+.fc-dot{width:5px;height:5px;border-radius:50%}
+.fc-dot.dg{background:var(--green)}.fc-dot.dy{background:var(--yellow)}.fc-dot.dr{background:var(--red)}
+.fc-t{font-size:12px;font-weight:700;color:var(--white);margin-bottom:4px}
+.fc-d{font-size:9px;color:rgba(240,242,255,.45);line-height:1.4}
+.fc-note{font-size:8px;color:rgba(0,207,222,.6);margin-top:4px;line-height:1.3;font-style:italic}
+.fc-prog{height:3px;background:rgba(255,255,255,.08);border-radius:2px;margin-top:8px;overflow:hidden}
+.fc-prog-f{height:100%;border-radius:2px}
+.fc-prog-f.pg{width:72%;background:var(--green)}.fc-prog-f.py{width:38%;background:var(--yellow)}.fc-prog-f.pr{width:8%;background:var(--red)}
+
+/* --- Robot AI --- */
+.robot-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.rbt{position:relative;animation:rbtB 3s ease-in-out infinite}
+@keyframes rbtB{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.rbt-h{width:110px;height:90px;background:linear-gradient(145deg,#e0d7ff,#a78bfa);border-radius:28px;
+  margin:0 auto;position:relative;
+  box-shadow:inset -5px -5px 10px rgba(0,0,0,.12),inset 5px 5px 10px rgba(255,255,255,.18),0 8px 24px rgba(67,24,255,.25)}
+.rbt-ant{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:3px;height:18px;background:#7c5cfc;border-radius:2px}
+.rbt-ant::after{content:'';position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:10px;height:10px;
+  background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan);animation:antP 1.5s ease-in-out infinite}
+@keyframes antP{0%,100%{transform:translateX(-50%) scale(1);opacity:1}50%{transform:translateX(-50%) scale(1.35);opacity:.55}}
+.rbt-g{position:absolute;top:22px;width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(145deg,#0f172a,#1e293b);border:3px solid #7c5cfc;
+  box-shadow:inset 0 0 8px rgba(0,207,222,.4),0 0 12px rgba(0,207,222,.25)}
+.rbt-g.gl{left:12px}.rbt-g.gr{right:12px}
+.rbt-eye{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:10px;height:10px;
+  background:var(--cyan);border-radius:50%;box-shadow:0 0 8px var(--cyan);animation:eyG 2s ease-in-out infinite}
+@keyframes eyG{0%,100%{box-shadow:0 0 6px var(--cyan)}50%{box-shadow:0 0 16px var(--cyan),0 0 30px rgba(0,207,222,.2)}}
+.rbt-br{position:absolute;top:32px;left:50%;transform:translateX(-50%);width:16px;height:5px;background:#7c5cfc;border-radius:3px}
+.rbt-m{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:26px;height:5px;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:3px}
+.rbt-bd{width:90px;height:70px;background:linear-gradient(145deg,#c4b5fd,#8b5cf6);border-radius:18px;
+  margin:6px auto 0;position:relative;
+  box-shadow:inset -4px -4px 8px rgba(0,0,0,.12),inset 4px 4px 8px rgba(255,255,255,.12)}
+.rbt-cl{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:14px;height:14px;
+  background:var(--purple);border-radius:50%;box-shadow:0 0 10px var(--purple);animation:chP 2s ease-in-out infinite}
+@keyframes chP{0%,100%{background:var(--purple);box-shadow:0 0 10px var(--purple)}50%{background:var(--cyan);box-shadow:0 0 16px var(--cyan)}}
+.rbt-arm{position:absolute;top:12px;width:18px;height:52px;background:linear-gradient(145deg,#a78bfa,#7c3aed);border-radius:9px}
+.rbt-arm.al{left:-18px;transform:rotate(8deg)}.rbt-arm.ar{right:-18px;transform:rotate(-8deg)}
+.rbt-pen{position:absolute;bottom:-4px;right:-6px;width:5px;height:26px;
+  background:linear-gradient(to bottom,var(--gold),#92400e);border-radius:2px;transform:rotate(-8deg)}
+.cfloat{position:absolute;font-size:10px;font-weight:600;color:var(--cyan);opacity:.4;animation:cfD 4s ease-in-out infinite;font-family:monospace}
+@keyframes cfD{0%,100%{transform:translateY(0);opacity:.25}50%{transform:translateY(-10px);opacity:.6}}
+
+/* --- Treasure chest --- */
+.chest-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.tch{position:relative;animation:tchB 3s ease-in-out infinite}
+@keyframes tchB{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.tch-lid{width:160px;height:50px;background:linear-gradient(145deg,var(--gold),#d97706);
+  border-radius:26px 26px 0 0;position:relative;
+  box-shadow:inset -3px -3px 6px rgba(0,0,0,.18),inset 3px 3px 6px rgba(255,255,255,.25);
+  transform-origin:bottom left;animation:lidO 3s ease-in-out infinite}
+@keyframes lidO{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-14deg)}}
+.tch-lock{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:20px;height:16px;
+  background:linear-gradient(145deg,#fbbf24,#92400e);border-radius:3px}
+.tch-body{width:160px;height:70px;background:linear-gradient(145deg,#f59e0b,#b45309);
+  border-radius:0 0 14px 14px;position:relative;
+  box-shadow:inset -3px -3px 6px rgba(0,0,0,.18),inset 3px 3px 6px rgba(255,255,255,.1),0 8px 24px rgba(245,166,35,.25)}
+.tch-band{position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#78350f,#92400e,#78350f)}
+.tch-coins{position:absolute;top:-50px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
+.coin{width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#fde68a,#f59e0b);
+  box-shadow:0 3px 10px rgba(245,166,35,.35);display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:900;color:#78350f;animation:coinJ 2.5s ease-in-out infinite}
+.coin:nth-child(2){animation-delay:.25s}.coin:nth-child(3){animation-delay:.5s}
+@keyframes coinJ{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(180deg)}}
+.sprk{position:absolute;background:var(--gold);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  animation:sprkA 2s ease-in-out infinite}
+@keyframes sprkA{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(90deg)}}
+
+/* --- Team circle --- */
+.team-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.team-circle{width:200px;height:200px;border-radius:50%;border:2px dashed rgba(67,24,255,.2);
+  position:relative;animation:teamR 20s linear infinite}
+@keyframes teamR{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+.team-node{position:absolute;width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  box-shadow:0 4px 16px rgba(0,0,0,.3);animation:teamR 20s linear infinite reverse}
+.team-node:nth-child(1){top:-22px;left:50%;margin-left:-22px;background:linear-gradient(145deg,#c4b5fd,#7c5cfc)}
+.team-node:nth-child(2){top:50%;right:-22px;margin-top:-22px;background:linear-gradient(145deg,#a5f3fc,#0891b2)}
+.team-node:nth-child(3){bottom:-22px;left:50%;margin-left:-22px;background:linear-gradient(145deg,#fde68a,#f59e0b)}
+.team-node:nth-child(4){top:50%;left:-22px;margin-top:-22px;background:linear-gradient(145deg,#fca5a5,#ef4444)}
+.team-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:60px;height:60px;border-radius:50%;background:linear-gradient(145deg,var(--purple),#6366f1);
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+  box-shadow:0 6px 24px rgba(67,24,255,.4);z-index:2}
+
+/* --- Bell notifications --- */
+.bell-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.bell-main{position:relative}
+.bell-body{width:80px;height:80px;background:linear-gradient(145deg,#fde68a,var(--gold));
+  border-radius:40px 40px 8px 8px;position:relative;
+  box-shadow:inset -4px -4px 8px rgba(0,0,0,.12),inset 4px 4px 8px rgba(255,255,255,.2),
+  0 8px 28px rgba(245,166,35,.3);animation:bellSwing 2s ease-in-out infinite}
+@keyframes bellSwing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.bell-top{position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:14px;height:14px;
+  background:linear-gradient(145deg,var(--gold),#92400e);border-radius:50%}
+.bell-clap{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:16px;height:16px;
+  background:linear-gradient(145deg,#fbbf24,#92400e);border-radius:50%}
+.bell-wave{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  border:2px solid var(--gold);border-radius:50%;opacity:0;animation:bellW 2s ease-out infinite}
+@keyframes bellW{0%{width:80px;height:80px;opacity:.6}100%{width:200px;height:200px;opacity:0}}
+.bell-wave:nth-child(2){animation-delay:.66s}
+.bell-wave:nth-child(3){animation-delay:1.33s}
+.notif-card{position:absolute;padding:8px 12px;background:rgba(17,29,74,.85);
+  border:1px solid rgba(67,24,255,.2);border-radius:10px;font-size:9px;
+  color:rgba(240,242,255,.7);backdrop-filter:blur(8px);white-space:nowrap;
+  box-shadow:0 4px 16px rgba(0,0,0,.3)}
+
+/* --- Light bulb --- */
+.idea-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.bulb{position:relative;animation:bulbF 3s ease-in-out infinite}
+@keyframes bulbF{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.bulb-glass{width:80px;height:80px;background:radial-gradient(circle at 35% 35%,#fef3c7,var(--gold));
+  border-radius:50%;position:relative;
+  box-shadow:0 0 40px rgba(245,166,35,.4),0 0 80px rgba(245,166,35,.15)}
+.bulb-filament{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:20px;height:30px;border:2px solid rgba(245,166,35,.6);border-radius:0 0 10px 10px;border-top:none}
+.bulb-base{width:36px;height:20px;background:linear-gradient(to bottom,#9ca3af,#6b7280);
+  margin:0 auto;border-radius:0 0 6px 6px}
+.idea-spark{position:absolute;font-size:14px;animation:ideaS 2.5s ease-in-out infinite}
+@keyframes ideaS{0%,100%{opacity:.3;transform:translateY(0) scale(.8)}50%{opacity:1;transform:translateY(-12px) scale(1.2)}}
+
+/* Ideas grid */
+.ideas-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.idea-item{display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:12px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);font-size:12px;
+  color:rgba(240,242,255,.7);line-height:1.7}
+.idea-ico{font-size:18px;flex-shrink:0;margin-top:2px}
+
+.reveal.scale-in{transform:scale(.85);transition:opacity .6s ease .25s,transform .6s ease .25s}
+.slide.current .reveal.scale-in{opacity:1;transform:scale(1)}
+
+@media(max-width:900px){
+  .s-content-2col{flex-direction:column}
+  .s-illust{flex:0 0 auto;width:100%;max-width:280px;margin:0 auto}
+  .il{width:280px;height:280px}
+  .ideas-grid{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<div class="pbar" id="pbar"></div>
+<div class="deck" id="deck">
+
+<!-- ===== SLIDE 0: COVER ===== -->
+<div class="slide current" data-i="0">
+  <div class="slide-bg">
+    <div class="glow" style="width:500px;height:500px;background:var(--purple);top:-150px;right:-100px"></div>
+    <div class="glow" style="width:400px;height:400px;background:var(--cyan);bottom:-200px;left:-100px"></div>
+  </div>
+  <div class="s-content" style="text-align:center">
+    <div class="reveal d1 hero-tag">🚀 Customer Success Blueprint</div>
+    <h1 class="reveal d2 hero-t">Freelance-<span class="hl">Up</span></h1>
+    <p class="reveal d3 hero-sub" style="margin:0 auto 20px">
+      المخطط الاستراتيجي والتشغيلي المتكامل — نظام B2B SaaS ذكي مصمم للأكاديميات التقنية لتحويل الطلاب من متعلمين إلى فريلانسرز محترفين
+    </p>
+    <div class="reveal d4" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px">
+      <span class="badge badge-purple" style="font-size:12px;padding:6px 16px">🎯 استراتيجية نجاح العملاء</span>
+      <span class="badge badge-green" style="font-size:12px;padding:6px 16px">🤖 ذكاء اصطناعي متكامل</span>
+      <span class="badge badge-gold" style="font-size:12px;padding:6px 16px">🤝 منظومة شراكات</span>
+      <span class="badge badge-cyan" style="font-size:12px;padding:6px 16px">📊 بيانات في الوقت الفعلي</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== المشكلة الجوهرية ===== -->
+<div class="slide" data-i="1">
+  <div class="slide-bg">
+    <div class="glow" style="width:450px;height:450px;background:var(--red);bottom:-180px;right:-80px"></div>
+  </div>
+  <div class="s-content-2col">
+    <div class="s-text-col">
+      <div class="reveal d1 tag"><span class="n">!</span> المشكلة الجوهرية</div>
+      <h2 class="reveal d2 s-title">مشكلة البدء كمستقل</h2>
+      <p class="reveal d3 s-desc">الطلاب يملكون المهارة التقنية لكن يفتقرون تماماً لمهارة بيعها. يواجهون صعوبة بالغة في كتابة أول Proposal، واحتراف التعامل مع منصات العمل الحر، وتسعير خدماتهم بشكل تنافسي. الأكاديمية تعلّمهم البرمجة لكنها لا تعلّمهم كيف يكسبون من البرمجة.</p>
+      <div class="reveal d4 stats">
+        <div class="st"><div class="st-v" style="color:var(--red)">70%</div><div class="st-l">يتعثرون في أول Proposal</div></div>
+        <div class="st"><div class="st-v" style="color:var(--purple-lt)">85%</div><div class="st-l">لا يملكون استراتيجية تسعير</div></div>
+        <div class="st"><div class="st-v" style="color:var(--gold)">60%</div><div class="st-l">يستسلمون خلال 3 أشهر</div></div>
+      </div>
+      <div class="reveal d5 detail-box">
+        <div class="d-card"><div class="d-card-t tech-lbl"><span class="ico">⚙️</span> التحدي التقني</div><div class="d-card-b">عدم وجود أداة واحدة تجمع بين التعلم والتطبيق العملي على منصات العمل الحر في بيئة واحدة مراقَبة</div></div>
+        <div class="d-card"><div class="d-card-t biz-lbl"><span class="ico">💼</span> الفجوة التجارية</div><div class="d-card-b">الأكاديميات والمبادرات تخسر سمعتها عندما يفشل خريجوها في سوق العمل الحر، مما يؤثر على معدلات التسجيل</div></div>
+      </div>
+    </div>
+    <div class="s-illust">
+      <div class="il reveal scale-in">
+        <div class="confused-wrap">
+          <div class="mon">
+            <div class="mon-scr">
+              <span class="qm" style="color:var(--red)">?</span>
+              <span class="qm" style="color:var(--yellow);animation-delay:.25s">?</span>
+              <span class="qm" style="color:var(--purple);animation-delay:.5s">?</span>
+              <span class="qm" style="color:var(--cyan);animation-delay:.75s">?</span>
+              <span class="qm" style="color:var(--red);animation-delay:1s">?</span>
+              <span class="qm" style="color:var(--yellow);animation-delay:1.25s">?</span>
+            </div>
+          </div>
+          <div class="mon-stand"></div>
+          <div class="mon-base"></div>
+          <div class="pers"><div class="pers-h"></div><div class="pers-b"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- ===== SLIDE 1: TASK 1 - PRODUCT DEFINITION ===== -->
+<div class="slide" data-i="3">
+  <div class="slide-bg">
+    <div class="glow" style="width:400px;height:400px;background:var(--purple);top:-100px;left:-100px"></div>
+  </div>
+  <div class="s-content">
+    <div class="reveal d1 tag"><span class="n">1</span> الأساسيات والرؤية الاستراتيجية</div>
+    <h2 class="reveal d2 s-title">تعريف المنتج — Freelance-Up</h2>
+    
+    <div class="reveal d3 highlight-box">
+      <div class="card-title">🏗️ النظام البيئي</div>
+      <div class="card-body" style="font-size:13px">
+        <strong>Freelance-Up</strong>  هو نظام بيئي ذكي من نوع B2B SaaS مصمم خصيصاً للأكاديميات التقنية. يعمل كجسر تشغيلي متكامل يربط بين مخرجات التعليم وسوق العمل الحر، حيث يحوّل الطلاب من مجرد متعلمين اكتسبوا مهارات تقنية إلى فريلانسرز محترفين قادرين على تحقيق عوائد مالية حقيقية وبناء مسيرة مهنية مستدامة.
+     فـ "Freelance-Up هو نظام 'متابعة ذكي' (Follow-up System) يبدأ عمله الحقيقي حين ينتهي الكورس؛ فنحن لا نترك الطالب وحيداً بعد التعلم، بل نقوده خطوة بخطوة في أولى معاركه الحقيقية في سوق العمل."
+      </div>
+    </div>
+
+    <div class="reveal d4 grid2">
+      <div class="card">
+        <div class="card-title" style="color:var(--cyan)">🖥️ لوحة تحكم الأكاديمية (Admin Dashboard)</div>
+        <div class="card-body">
+          تتيح للأكاديمية مراقبة أداء الطلاب، تتبع مؤشرات الصحة (Health Scores)، واستعراض التحليلات والبيانات في الوقت الفعلي. تشمل: Pipeline مخصص لكل طالب، تنبيهات تلقائية، وتقارير أداء مفصلة.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--gold)">👨‍💻 بوابة الطالب (Student Portal)</div>
+        <div class="card-body">
+          توفر للطالب أدوات إدارة العروض، محرك AI Pilot لإنشاء بروبوزالات ذكية، والبحث عن شركاء المشاريع. يتم مزامنة البيانات بين الواجهتين في الوقت الفعلي عبر تقنية WebSocket.
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d5 highlight-box cyan" style="margin-top:14px">
+      <div class="card-title" style="color:var(--cyan)">👥 الفئات التقنية على المنصة</div>
+      <div class="card-body" style="font-size:12px">
+        المنصة تدعم كل الفئات التقنية المطلوبة في سوق العمل الحر: <strong style="color:var(--green)">Frontend Developers</strong> (React, Vue, Angular) • <strong style="color:var(--cyan)">Backend Developers</strong> (Node.js, Python, PHP) • <strong style="color:var(--pink)">UI/UX Designers</strong> (Figma, Adobe XD) • <strong style="color:var(--gold)">Graphic Designers</strong> (Branding, Social Media) • <strong style="color:var(--purple-lt)">Mobile Developers</strong> (Flutter, React Native) • <strong style="color:var(--orange)">Full-Stack Developers</strong>. كل فئة ليها مسار مخصص، ومتخصصين مرتبطين بيها على المنصة لتقديم الدعم والتوجيه.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== واجهتان متكاملتان لحل الفجوة ===== -->
+<div class="slide" data-i="2">
+  <div class="slide-bg">
+    <div class="glow" style="width:400px;height:400px;background:var(--cyan);top:-120px;right:-80px"></div>
+  </div>
+  <div class="s-content-2col">
+    <div class="s-text-col">
+      <div class="reveal d1 tag"><span class="n">⚡</span> النظام البيئي</div>
+      <h2 class="reveal d2 s-title">واجهتان متكاملتان لحل الفجوة</h2>
+      <p class="reveal d3 s-desc">النظام مقسوم إلى واجهتين رئيسيتين تعملان بتزامن كامل لمسح الفجوة بين التعلم والعمل الحر. كل واجهة تخدم طرفاً مختلفاً لكنهما يتشاركان البيانات لحظياً.</p>
+      <ul class="reveal d4 flist">
+        <li><span class="fd fd-p">📡</span><div><strong>Admin Dashboard</strong> — لوحة تحكم الأكاديمية لمراقبة أداء جميع الطلاب، تتبع Health Score، إرسال تنبيهات استباقية، وتحليل بيانات النجاح والتعثر</div></li>
+        <li><span class="fd fd-c">👨‍💻</span><div><strong>Student Portal</strong> — بوابة الطالب لإدارة عروضه على المنصات، الاستفادة من محرك AI Pilot لتوليد العروض، تتبع النقاط، والبحث عن شركاء للمشاريع الكبيرة</div></li>
+        <li><span class="fd fd-g">🔄</span><div><strong>مزامنة فورية (Real-time Sync)</strong> — البيانات تتدفق بين الواجهتين لحظياً عبر WebSocket لضمان رؤية موحدة</div></li>
+      </ul>
+      <div class="reveal d5 detail-box">
+        <div class="d-card"><div class="d-card-t tech-lbl"><span class="ico">⚙️</span> البنية التقنية</div><div class="d-card-b">React.js + Node.js + WebSocket + PostgreSQL — بنية Microservices قابلة للتوسع</div></div>
+        <div class="d-card"><div class="d-card-t biz-lbl"><span class="ico">💼</span> القيمة التجارية</div><div class="d-card-b">اشتراك شهري SaaS للأكاديميات — نموذج إيرادات متكرر بتكلفة لكل طالب</div></div>
+      </div>
+    </div>
+    <div class="s-illust">
+      <div class="il reveal scale-in">
+        <div class="dual-wrap">
+          <div class="scr3d">
+            <div class="scr-in">
+              <div class="scr-bar" style="width:65%;background:var(--purple-lt)"></div>
+              <div class="scr-bar" style="width:45%;background:var(--cyan);opacity:.5"></div>
+              <div class="scr-bar" style="width:80%;background:var(--green);opacity:.4"></div>
+              <div class="scr-bar" style="width:35%;background:var(--gold);opacity:.35"></div>
+            </div>
+            <div class="scr-lbl">ADMIN</div>
+          </div>
+          <div class="sync"><div class="sync-d"></div><div class="sync-d"></div></div>
+          <div class="scr3d">
+            <div class="scr-in">
+              <div class="scr-bar" style="width:55%;background:var(--cyan)"></div>
+              <div class="scr-bar" style="width:70%;background:var(--purple-lt);opacity:.5"></div>
+              <div class="scr-bar" style="width:40%;background:var(--green);opacity:.4"></div>
+              <div class="scr-bar" style="width:60%;background:var(--gold);opacity:.35"></div>
+            </div>
+            <div class="scr-lbl">STUDENT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 2: WHY CS NOT SUPPORT + DESIRED OUTCOMES ===== -->
+<div class="slide" data-i="4">
+  <div class="slide-bg">
+    <div class="glow" style="width:450px;height:450px;background:var(--gold);bottom:-150px;right:-100px"></div>
+  </div>
+  <div class="s-content">
+    <div class="reveal d1 tag"><span class="n">1</span> لماذا Customer Success؟</div>
+    <h2 class="reveal d2 s-title">الفرق بين الدعم الفني وإدارة نجاح العملاء</h2>
+    
+    <div class="reveal d3 grid2">
+      <div class="card" style="border-color:rgba(255,61,113,.15)">
+        <div class="card-title" style="color:var(--red)">❌ الدعم الفني (Reactive)</div>
+        <div class="card-body">
+          <ul class="flist">
+            <li><span class="fd fd-r">•</span> ينتظر حتى تظهر مشكلة ثم يتعامل معها</li>
+            <li><span class="fd fd-r">•</span> يحل المشكلة التقنية ويغلق التذكرة — بس كده</li>
+            <li><span class="fd fd-r">•</span> لو طالب واجه مشكلة في رفع البورتفوليو، الدعم يحلها. لكن هل يضمن إنه يحصل على أول مشروع؟ لأ</li>
+            <li><span class="fd fd-r">•</span> لا يربط نجاح الطالب بنجاح الأكاديمية</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="border-color:rgba(0,214,143,.15)">
+        <div class="card-title" style="color:var(--green)">✅ إدارة نجاح العملاء (Proactive)</div>
+        <div class="card-body">
+          <ul class="flist">
+            <li><span class="fd fd-g">•</span> يراقب Health Score يومياً ويتدخل قبل ما المشكلة تحصل</li>
+            <li><span class="fd fd-g">•</span> لو طالب أرسل 15 بروبوزال بدون رد — CSM يتواصل معاه فوراً ويحلل السبب</li>
+            <li><span class="fd fd-g">•</span> يدير العلاقة الكاملة من الـ Onboarding لحد الـ Renewal</li>
+            <li><span class="fd fd-g">•</span> يخلق حلقة نمو: نجاح طالب ← سمعة أكاديمية ← طلاب جدد ← إيرادات</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d4 s-desc" style="margin-top:14px;text-align:center;font-size:14px;font-weight:700;color:var(--cyan)">
+      "الدعم الفني يحل المشكلة — مدير نجاح العملاء يمنع المشكلة ويضمن تحقيق النتائج المرجوة"
+    </div>
+
+    <div class="reveal d5 grid3" style="margin-top:14px">
+      <div class="card" style="text-align:center">
+        <div class="card-title" style="justify-content:center"><span class="badge badge-gold">💰</span> الدولار الأول</div>
+        <div class="card-body">حصول الطالب على أول مشروع وأول عائد مالي حقيقي — لحظة الحقيقة اللي بتثبت إن مهاراته قابلة للتسويق. نقيسها بـ Time-to-First-Project.</div>
+      </div>
+      <div class="card" style="text-align:center">
+        <div class="card-title" style="justify-content:center"><span class="badge badge-green">⭐</span> إدارة JSS</div>
+        <div class="card-body">حماية تقييمات الطالب على المنصات — لأن JSS المنخفض يعني نهاية المسيرة المهنية. من خلال Code Mentor AI ومراجعة الأكواد قبل التسليم.</div>
+      </div>
+      <div class="card" style="text-align:center">
+        <div class="card-title" style="justify-content:center"><span class="badge badge-purple">📈</span> استدامة الأكاديمية</div>
+        <div class="card-body">تحويل قصص نجاح الطلاب لبيانات تسويقية قابلة للقياس تساعد الأكاديمية تجذب دفعات جديدة وتحقق ROI حقيقي من الاشتراك.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 3: TASK 2 - EMPATHY MAP PART 1 ===== -->
+<div class="slide" data-i="5">
+  <div class="slide-bg">
+    <div class="glow" style="width:400px;height:400px;background:var(--red);top:-100px;right:-100px;opacity:.15"></div>
+  </div>
+  <div class="s-content">
+    <div class="reveal d1 tag"><span class="n">2</span> شخصية مدير نجاح العملاء والتواصل</div>
+    <h2 class="reveal d2 s-title">خريطة التعاطف — التعامل مع فري لانسر محبط</h2>
+    
+    <div class="reveal d3 chat-bubble chat-student">
+      <div class="chat-label student-label">😤 أحمد (الطالب المحبط):</div>
+      "أنا تعبت! أرسلت 12 بروبوزال على Upwork وما حد رد عليا. المنصة دي مش نافعة وأنا حاسس إني ضيعت وقتي ووقت الأكاديمية. أنا هسيب كل حاجة!"
+    </div>
+
+    <div class="reveal d4 highlight-box red">
+      <div class="card-title" style="color:var(--red)">🔍 التحليل الحقيقي بعد فحص AI Pilot:</div>
+      <div class="card-body" style="font-size:12px">
+        <strong>1.</strong> كلمات مفتاحية عامة زي "I am a developer" — مش متوافقة مع خوارزمية Upwork اللي بتعطي أولوية للتطابق مع وصف المشروع &nbsp;
+        <strong>2.</strong> نفس النص لكل بروبوزال بدون تخصيص — العميل بيحس إنك مش مهتم &nbsp;
+        <strong>3.</strong> تسعير أعلى من متوسط السوق بـ 40% بدون تقييمات تبرر السعر &nbsp;
+        <strong>4.</strong> بورتفوليو مش مرتبط بنوع المشاريع المستهدفة
+      </div>
+    </div>
+
+    <div class="reveal d5 chat-bubble chat-csm">
+      <div class="chat-label csm-label">💚 مرحلة الاستماع النشط والتعاطف:</div>
+      "أهلاً أحمد، شكراً إنك تواصلت معانا وأنا فعلاً بقدّر صراحتك ومتفهم تماماً الإحباط اللي حاسس بيه. 12 بروبوزال بدون رد — ده موقف صعب فعلاً وحقك تكون زعلان. بس خليني أقولك حاجة مهمة: إنك أرسلت 12 بروبوزال ده في حد ذاته بيثبت إنك شخص مجتهد وعنده إرادة — والمشكلة مش فيك أنت كشخص أو في مهاراتك، المشكلة في الاستراتيجية اللي ماشي بيها."
+    </div>
+
+    <div class="reveal d6 chat-bubble chat-csm">
+      <div class="chat-label csm-label">📊 مرحلة التحليل المبني على البيانات:</div>
+      "أنا حللت البروبوزالات الـ 12 واحد واحد عبر نظام AI Pilot، ولقيت 4 نقاط: خوارزمية Upwork بتعطي أولوية للبروبوزالات اللي فيها تطابق عالي مع وصف المشروع — وبروبوزالاتك كانت بتستخدم كلمات عامة. كمان كل البروبوزالات تقريباً نفس النص. والتسعير أعلى من السوق بدون Portfolio قوي يبرره."
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 4: EMPATHY MAP PART 2 - ACTION PLAN ===== -->
+<div class="slide" data-i="6">
+  <div class="slide-bg">
+    <div class="glow" style="width:400px;height:400px;background:var(--cyan);bottom:-150px;left:-100px"></div>
+  </div>
+  <div class="s-content">
+    <div class="reveal d1 tag"><span class="n">2</span> خطة العمل الاستباقية</div>
+    <h2 class="reveal d2 s-title">رد CSM — خطة تحسين مخصصة لأحمد</h2>
+    
+    <div class="reveal d3 grid3">
+      <div class="card" style="border-color:rgba(0,214,143,.15)">
+        <div class="card-title"><span class="badge badge-green">✅</span> خطوة 1 — اليوم</div>
+        <div class="card-body">إعادة صياغة 3 بروبوزالات بكلمات مفتاحية محسّنة وتخصيص لكل مشروع عبر AI Pilot. هبعتهاله يراجعهم ونرسلهم سوا.</div>
+      </div>
+      <div class="card" style="border-color:rgba(0,207,222,.15)">
+        <div class="card-title"><span class="badge badge-cyan">✅</span> خطوة 2 — خلال يومين</div>
+        <div class="card-body">جلسة 1-on-1 لمراجعة وتطوير البورتفوليو + إضافة مشاريع مستهدفة. لو محتاج، Code Mentor AI يقدر يساعده يطور نموذج سريع.</div>
+      </div>
+      <div class="card" style="border-color:rgba(245,166,35,.15)">
+        <div class="card-title"><span class="badge badge-gold">✅</span> خطوة 3 — خلال أسبوع</div>
+        <div class="card-body">تعديل استراتيجية التسعير بناءً على تحليل السوق + متابعة يومية للنتائج يوم بيوم مع CSM.</div>
+      </div>
+    </div>
+
+    <div class="reveal d4 chat-bubble chat-csm" style="margin-top:14px">
+      <div class="chat-label csm-label">🤝 مرحلة بناء الثقة والالتزام:</div>
+      "أحمد، أنا مش مجرد حد بيرد على رسائل — أنا شريك نجاحك. هدفي إنك تحصل على أول مشروع ناجح وبعدها نبني على النجاح ده. هتابع معاك يومياً الأسبوع الجاي، وأي سؤال أو قلق — أنا موجود. هل نبدأ نشتغل على الخطة دي من دلوقتي؟"
+    </div>
+
+    <div class="reveal d5 highlight-box green" style="text-align:center">
+      <strong style="color:var(--green)">النتيجة المتوقعة:</strong> زيادة نسبة الحصول على أول رد بنسبة 40%+ في أول 5 بروبوزالات جديدة
+    </div>
+
+    <div class="reveal d6 grid2" style="margin-top:10px">
+      <div class="card" style="text-align:center">
+        <div class="card-body"><strong style="color:var(--cyan)">✦ الاستماع النشط:</strong> الاعتراف بمشاعره وإعادة صياغة مشكلته لإثبات الفهم</div>
+      </div>
+      <div class="card" style="text-align:center">
+        <div class="card-body"><strong style="color:var(--green)">✦ الاستباقية:</strong> تجهيز خطة عمل كاملة مع جدول زمني بدون ما ينتظره يطلب</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 5: TECH AUDIT ===== -->
+<div class="slide" data-i="7">
+  <div class="slide-bg">
+    <div class="glow" style="width:400px;height:400px;background:var(--purple);top:-100px;left:50%"></div>
+  </div>
+  <div class="s-content">
+    <div class="reveal d1 tag"><span class="n">2</span> التدقيق التقني — Tech Audit</div>
+    <h2 class="reveal d2 s-title">3 مهارات تقنية أساسية لمدير نجاح العملاء</h2>
+    
+    <div class="reveal d3 grid3">
+      <div class="card">
+        <div class="card-title">🤖 هندسة الأوامر الذكية (Prompt Engineering)</div>
+        <div class="card-body">
+          محرك AI Pilot يعتمد على جودة الأوامر (Prompts) لإنشاء بروبوزالات مقنعة. CSM لازم يعرف يوجّه الذكاء الاصطناعي لإنتاج نصوص مخصصة بلهجات مختلفة (خليجية، مصرية، فصحى) حسب العميل المستهدف. بدون المهارة دي، الناتج بيكون عام وغير فعال — وده بيأثر مباشرة على معدل قبول البروبوزالات.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📋 تحليل سياسات المنصات (Platform Policy Analysis)</div>
+        <div class="card-body">
+          كل منصة (Upwork, Mostaql, Khamsat, Freelancer) ليها قواعد وسياسات خاصة. انتهاك سياسة بسيطة ممكن يؤدي لحظر حساب الطالب نهائياً. مثلاً: مشاركة معلومات التواصل في البروبوزال على Upwork ممنوعة وتؤدي لتحذير أو حظر. CSM لازم يدرّب الطلاب على القواعد دي ويراجع بروبوزالاتهم قبل الإرسال.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📊 إدارة بيانات CRM وتحليل Health Score</div>
+        <div class="card-body">
+          CSM بيتعامل يومياً مع بيانات في نظام CRM: عدد البروبوزالات المرسلة، معدل الردود، سرعة التسليم، تقييمات العملاء، ونقاط الصحة (Health Score). لازم يعرف يقرأ البيانات دي، يحدد الأنماط (Patterns)، ويتخذ قرارات مبنية عليها. لو Health Score نزل تحت 50%، بيبدأ تدخل فوري.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 6: TASK 3 - SEGMENTATION ===== -->
+<div class="slide" data-i="8">
+  <div class="slide-bg">
+    <div class="glow" style="width:400px;height:400px;background:var(--gold);bottom:-100px;right:-100px"></div>
+  </div>
+  <div class="s-content">
+    <div class="reveal d1 tag"><span class="n">3</span> رسم خريطة الرحلة — التقسيم</div>
+    <h2 class="reveal d2 s-title">تقسيم العملاء إلى 3 شرائح</h2>
+    
+    <div class="reveal d3 table-wrap">
+      <table>
+        <tr><th>الشريحة</th><th>الوصف</th><th>المعايير</th><th>الإجراءات</th></tr>
+        <tr>
+          <td><span class="badge badge-red">🔴 High-Touch</span></td>
+          <td>طلاب يعانون من صعوبات ويحتاجون دعم مكثف ومباشر</td>
+          <td>Health Score أقل من 50%، أقل من 3 بروبوزالات/أسبوع، صفر مشاريع مقبولة</td>
+          <td>جلسات 1-on-1 أسبوعية مع متخصص في تخصصه، مراجعة يدوية للبروبوزالات، متابعة يومية</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">🟡 Low-Touch</span></td>
+          <td>طلاب نشطون يحتاجون توجيه دوري وليس مستمر</td>
+          <td>Health Score بين 50-75%، يرسلون بروبوزالات بانتظام، حصلوا على 1-3 مشاريع</td>
+          <td>ورش عمل جماعية أسبوعية، مجتمع Discord نشط، مراجعة دورية</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-green">🟢 Tech-Touch</span></td>
+          <td>طلاب متميزون يعملون باستقلالية</td>
+          <td>Health Score فوق 75%، معدل قبول عالي، دخل منتظم</td>
+          <td>إشعارات آلية للمشاريع الكبيرة، تقارير شهرية تلقائية، ومزايا حصرية (تك سبيس + دعم طبي)</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="reveal d4 highlight-box cyan" style="margin-top:14px">
+      <div class="card-title" style="color:var(--cyan)">🎯 جلسات 1-on-1 المتخصصة</div>
+      <div class="card-body" style="font-size:12px">
+        كل فريلانسر على المنصة يقدر يحجز جلسة فردية (1-on-1) مع متخصص في مجاله — سواء كان تخصص تقني (مثلاً: مطور React يتكلم مع Senior React Developer) أو تخصص في مهارات العمل الحر (كتابة البروبوزالات، التسعير، إدارة العملاء). الهدف إن لو في مهارة معينة محتاج يتعلمها أو يتحسن فيها، يلاقي متخصص يناقش معاه ويساعده مباشرة. الجلسات متاحة لكل الشرائح — لكن شريحة High-Touch بتحصل على جلسات أسبوعية مجانية، والشرائح التانية بتحصل عليها حسب الحاجة.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 7: CUSTOMER JOURNEY MAP ===== -->
+<div class="slide" data-i="9">
+  <div class="slide-bg">
+    <div class="glow" style="width:500px;height:500px;background:var(--purple);top:-200px;right:50%"></div>
+  </div>
+  <div class="s-content">
+    <div class="reveal d1 tag"><span class="n">3</span> خريطة رحلة العميل</div>
+    <h2 class="reveal d2 s-title">المراحل الخمسة + نقاط الألم</h2>
+    
+    <div class="reveal d3 flow-arrow">
+      <div class="flow-step" style="background:rgba(124,92,252,.15)">🔍 Discovery<br><small>تسليم من المبيعات لـ CS</small></div>
+      <span class="arrow-icon">←</span>
+      <div class="flow-step" style="background:rgba(0,207,222,.12)">📋 Onboarding<br><small>Sprint أول 7 أيام</small></div>
+      <span class="arrow-icon">←</span>
+      <div class="flow-step" style="background:rgba(0,214,143,.12)">⚡ Activation<br><small>أول رد = Aha!</small></div>
+      <span class="arrow-icon">←</span>
+      <div class="flow-step" style="background:rgba(245,166,35,.12)">🚀 Adoption<br><small>دخل منتظم</small></div>
+      <span class="arrow-icon">←</span>
+      <div class="flow-step active">🔄 Renewal<br><small>تجديد + توسع</small></div>
+    </div>
+
+    <div class="reveal d3 s-desc" style="font-size:12px;margin-top:10px">
+      <strong style="color:var(--cyan)">مرحلة الاكتشاف:</strong> الأكاديمية تتواصل مع فريق المبيعات → اجتماع تسليم منظم بين المبيعات وCSM (أهداف الأكاديمية، عدد الطلاب، التخصصات) → إنشاء ملف عميل شامل في CRM → أول اتصال من CSM خلال 24 ساعة.
+    </div>
+
+    <div class="reveal d4 grid2" style="margin-top:14px">
+      <div class="pain-point">
+        <div class="pain-title">⚠️ نقطة الألم 1: فترة الصمت بعد أول البروبوزالات</div>
+        <div class="pain-solution">
+          بعد إرسال أول 5-10 بروبوزالات بدون رد = إحباط شديد وقد يؤدي لانسحاب الطالب.<br>
+          <strong style="color:var(--green)">الحل:</strong> نظام تنبيه تلقائي يبلغ CSM بعد 5 أيام بدون أي رد + رسالة دعم مخصصة + جلسة تحليل فورية للبروبوزالات + تعديل الاستراتيجية فوراً.
+        </div>
+      </div>
+      <div class="pain-point">
+        <div class="pain-title">⚠️ نقطة الألم 2: أول تقييم سلبي</div>
+        <div class="pain-solution">
+          تقييم سلبي أول = صدمة وفقدان ثقة + تأثير مباشر على JSS اللي هو رصيد السمعة.<br>
+          <strong style="color:var(--green)">الحل:</strong> بروتوكول "Crisis Management" — اتصال فوري من CSM + تحليل أسباب التقييم + خطة تحسين + مساعدة الطالب في التواصل مع العميل لتحسين الوضع.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 8: TASK 4 - ONBOARDING SPRINT ===== -->
+<div class="slide" data-i="10">
+  <div class="slide-bg">
+    <div class="glow" style="width:400px;height:400px;background:var(--green);bottom:-100px;left:-100px;opacity:.2"></div>
+  </div>
+  <div class="s-content">
+    <div class="reveal d1 tag"><span class="n">4</span> خطة الانطلاق — Onboarding</div>
+    <h2 class="reveal d2 s-title">خطة Sprint — أول 7 أيام</h2>
+    
+    <div class="reveal d3 timeline">
+      <div class="tl-item">
+        <div class="tl-title">اليوم 1-2: الإعداد والتهيئة (Setup)</div>
+        <div class="tl-desc">اجتماع ترحيبي مع الأكاديمية (Welcome Call) لتأكيد الأهداف والتوقعات • إنشاء حسابات الطلاب على المنصة وربطها بحسابات Upwork/Mostaql/Freelancer • تحليل البورتفوليو الحالي لكل طالب بواسطة AI وتحديد الفجوات • إعداد لوحة تحكم الأكاديمية وتخصيص المؤشرات حسب التخصصات</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-title">اليوم 3-5: التفعيل (Activation)</div>
+        <div class="tl-desc">تشغيل رادار تتبع الفرص (Opportunity Tracker) لاكتشاف المشاريع المناسبة تلقائياً • إرسال أول 5 بروبوزالات محسّنة لكل طالب عبر AI Pilot مع مراجعة من CSM • ورشة عمل جماعية: "كيف تكتب بروبوزال لا يُرفض" — تغطي الكلمات المفتاحية، التخصيص، والتسعير • بدء المتابعة اليومية عبر لوحة Health Score</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-title">اليوم 6-7: المراجعة والتقييم (Review)</div>
+        <div class="tl-desc">جلسة مراجعة أداء 1-on-1 مع كل طالب (أو مجموعة حسب الشريحة) • تحليل نتائج البروبوزالات الأولى: معدل المشاهدة، معدل الرد، جودة الردود • تعديل الاستراتيجية بناءً على النتائج الفعلية • تقرير أداء أولي يُرسل للأكاديمية مع توصيات</div>
+      </div>
+    </div>
+
+    <div class="reveal d4 highlight-box green" style="margin-top:14px">
+      <div class="card-title" style="color:var(--green)">💡 لحظة الـ "Aha!" Moment</div>
+      <div class="card-body">
+        اللحظة اللي الطالب بيحصل فيها على <strong>أول رد إيجابي أو أول دعوة مقابلة (Interview Invite)</strong> على بروبوزال تم إنشاؤه بمساعدة AI Pilot. دي اللحظة اللي بتثبتله إن مهاراته مطلوبة في السوق وإن أدوات المنصة فعّالة فعلاً. احتمالية الوصول ليها خلال 7 أيام: <strong style="color:var(--green)">65%</strong> مع البروبوزالات المحسّنة.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 9: KPIs ===== -->
+<div class="slide" data-i="11">
+  <div class="slide-bg">
+    <div class="glow" style="width:400px;height:400px;background:var(--gold);top:-100px;right:-100px"></div>
+  </div>
+  <div class="s-content">
+    <div class="reveal d1 tag"><span class="n">4</span> مؤشرات الأداء الرئيسية — KPIs</div>
+    <h2 class="reveal d2 s-title">3 مؤشرات لقياس نجاح الـ Onboarding</h2>
+    
+    <div class="reveal d3 grid3">
+      <div class="card" style="text-align:center;border-color:rgba(0,207,222,.15)">
+        <div style="font-size:36px;font-weight:900;color:var(--cyan);margin-bottom:8px">15-20%</div>
+        <div class="card-title" style="justify-content:center">Reply Rate</div>
+        <div class="card-body">نسبة البروبوزالات اللي حصلت على رد من العملاء. المعدل العالمي على Upwork للمبتدئين حوالي 5-10%. الهدف: نوصل لـ 15-20% خلال أول شهر. المؤشر ده بيقيس جودة البروبوزالات ومدى استهدافها.</div>
+      </div>
+      <div class="card" style="text-align:center;border-color:rgba(0,214,143,.15)">
+        <div style="font-size:36px;font-weight:900;color:var(--green);margin-bottom:8px">21 يوم</div>
+        <div class="card-title" style="justify-content:center">Time-to-Value</div>
+        <div class="card-body">المدة الزمنية من لحظة انضمام الطالب لحد ما يحصل على أول مشروع مقبول ومدفوع. الهدف: أقل من 21 يوم. ده المؤشر الأهم للأكاديمية لأنه بيثبت فعالية المنصة بشكل مباشر.</div>
+      </div>
+      <div class="card" style="text-align:center;border-color:rgba(245,166,35,.15)">
+        <div style="font-size:36px;font-weight:900;color:var(--gold);margin-bottom:8px">0-100</div>
+        <div class="card-title" style="justify-content:center">Health Score</div>
+        <div class="card-body">مؤشر مركّب بيجمع بين: عدد البروبوزالات الأسبوعية، معدل الردود، معدل القبول، سرعة التسليم، وتقييمات العملاء. بيُستخدم لتحديد شريحة الطالب ولإطلاق التنبيهات الاستباقية لما ينزل.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 10: QBR ===== -->
+<div class="slide" data-i="12">
+  <div class="slide-bg">
+    <div class="glow" style="width:400px;height:400px;background:var(--purple);bottom:-100px;left:-100px"></div>
+  </div>
+  <div class="s-content">
+    <div class="reveal d1 tag"><span class="n">4</span> أول QBR — مراجعة الأعمال الربع سنوية</div>
+    <h2 class="reveal d2 s-title">أجندة أول Quarterly Business Review مع الأكاديمية</h2>
+    
+    <div class="reveal d3">
+      <div class="qbr-slide"><div class="qbr-num" style="background:rgba(67,24,255,.15);color:var(--purple-lt)">1</div><div><div class="card-title">ملخص تنفيذي (Executive Summary)</div><div class="card-body">عدد الطلاب المسجلين والنشطين • أبرز الإنجازات خلال الربع: عدد المشاريع المكتملة، إجمالي الإيرادات المحققة • نظرة عامة على مؤشرات الأداء الرئيسية</div></div></div>
+      <div class="qbr-slide"><div class="qbr-num" style="background:rgba(0,207,222,.12);color:var(--cyan)">2</div><div><div class="card-title">تحليل الأداء التفصيلي</div><div class="card-body">تفصيل Health Scores لكل شريحة (High/Low/Tech Touch) • Reply Rate الإجمالي مقارنة بالمعيار • Time-to-Value: متوسط الوقت لأول مشروع • معدلات JSS وتقييمات الطلاب</div></div></div>
+      <div class="qbr-slide"><div class="qbr-num" style="background:rgba(0,214,143,.12);color:var(--green)">3</div><div><div class="card-title">قصص النجاح والتحديات</div><div class="card-body">3-5 قصص نجاح بارزة مع تفاصيل (الطالب، المشروع، الإيراد) • أبرز التحديات وكيف تم التعامل معها • دروس مستفادة وتعديلات على الاستراتيجية</div></div></div>
+      <div class="qbr-slide"><div class="qbr-num" style="background:rgba(245,166,35,.12);color:var(--gold)">4</div><div><div class="card-title">خطة الربع القادم</div><div class="card-body">أهداف محددة وقابلة للقياس (SMART Goals) للربع القادم • مبادرات جديدة مخطط لها (ورش عمل، ميزات جديدة) • استراتيجيات لتحسين المؤشرات الضعيفة</div></div></div>
+      <div class="qbr-slide"><div class="qbr-num" style="background:rgba(224,64,251,.12);color:var(--pink)">5</div><div><div class="card-title">ROI والتوصيات</div><div class="card-body">حساب العائد على الاستثمار: تكلفة الاشتراك مقابل إجمالي إيرادات الطلاب • توصيات بالتوسع (إضافة دفعات جديدة أو تخصصات) • فرص التطوير والنمو المشترك</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 11: TASK 5 - TECH STACK ===== -->
+<div class="slide" data-i="13">
+  <div class="slide-bg">
+    <div class="glow" style="width:400px;height:400px;background:var(--cyan);top:-100px;right:-100px"></div>
+  </div>
+  <div class="s-content">
+    <div class="reveal d1 tag"><span class="n">5</span> بناء المنظومة التقنية</div>
+    <h2 class="reveal d2 s-title">الأدوات التقنية — Tech Stack</h2>
+    
+    <div class="reveal d3 grid3">
+      <div class="card" style="border-color:rgba(67,24,255,.15)">
+        <div class="card-title" style="color:var(--purple-lt)">🗂️ CRM — HubSpot</div>
+        <div class="card-body">
+          Pipeline مخصص لمراحل رحلة الطالب (Onboarding → Activation → Growth → Champion) • لوحات تحكم مخصصة لـ Health Scores مع تنبيهات تلقائية • تكامل مع البريد الإلكتروني والتقويم لجدولة جلسات المتابعة • Custom Properties لتخزين بيانات خاصة (عدد البروبوزالات، معدل القبول، JSS)
+        </div>
+      </div>
+      <div class="card" style="border-color:rgba(0,214,143,.15)">
+        <div class="card-title" style="color:var(--green)">📋 Feedback — Typeform</div>
+        <div class="card-body">
+          استبيان CSAT بعد الأسبوع الأول من الـ Onboarding • استبيان NPS شهري لقياس رضا الأكاديمية • استبيانات سريعة بعد كل جلسة 1-on-1 مع CSM • التكامل المباشر مع HubSpot لتسجيل الردود في ملف العميل تلقائياً
+        </div>
+      </div>
+      <div class="card" style="border-color:rgba(0,207,222,.15)">
+        <div class="card-title" style="color:var(--cyan)">💬 Communication — Discord</div>
+        <div class="card-body">
+          قنوات مخصصة حسب التخصص (Frontend, Backend, UI/UX, Design) • قناة #wins لمشاركة قصص النجاح وتحفيز الطلاب • Bots آلية لإرسال تنبيهات الفرص الجديدة (Gig Alerts) • غرف صوتية للورش الجماعية وجلسات Office Hours مع CSM
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d4 highlight-box" style="margin-top:14px">
+      <div class="card-title">🔄 منطق التكامل — منع صوامع المعلومات</div>
+      <div class="card-body" style="font-size:12px">
+        <strong>1.</strong> بيانات الطلاب من Upwork/Mostaql ← تُجمع تلقائياً في HubSpot عبر API &nbsp;
+        <strong>2.</strong> CRM يحسب Health Score تلقائياً ← يُرسل تنبيهات لـ CSM عند انخفاض المؤشر &nbsp;
+        <strong>3.</strong> CSM يسجّل ملاحظات الجلسات في CRM ← تظهر في لوحة تحكم الأكاديمية &nbsp;
+        <strong>4.</strong> نتائج Typeform ← تُسجل تلقائياً في CRM وتؤثر على Health Score &nbsp;
+        <strong>5.</strong> مشاركة Discord ← تتزامن مع CRM لتتبع نشاط الطالب
+        <br><br>
+        <strong style="color:var(--cyan)">النتيجة:</strong> كل فرد في الفريق (CSM، مدير الأكاديمية، الطالب) يرى نفس البيانات المحدّثة في الوقت الفعلي — مفيش معلومة بتضيع أو جهد بيتكرر.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 12: FEEDBACK SURVEY ===== -->
+<div class="slide" data-i="14">
+  <div class="slide-bg">
+    <div class="glow" style="width:400px;height:400px;background:var(--green);top:-100px;left:-100px"></div>
+  </div>
+  <div class="s-content">
+    <div class="reveal d1 tag"><span class="n">5</span> حلقة التغذية الراجعة</div>
+    <h2 class="reveal d2 s-title">استبيان رضا الـ Onboarding — 3 أسئلة</h2>
+    
+    <div class="reveal d3 survey-q">
+      <div class="q-num">السؤال 1 — CSAT (رضا العملاء)</div>
+      <div class="q-text">"على مقياس من 1 إلى 5، ما مدى رضاك عن تجربة الأسبوع الأول في Freelance-Up؟"<br>
+      <small style="color:rgba(240,242,255,.4)">(1 = غير راضٍ تماماً → 5 = راضٍ جداً) — الهدف: قياس الانطباع العام عن تجربة الـ Onboarding</small></div>
+    </div>
+    <div class="reveal d4 survey-q">
+      <div class="q-num">السؤال 2 — NPS (صافي نقاط الترويج)</div>
+      <div class="q-text">"على مقياس من 0 إلى 10، ما مدى احتمالية أن توصي زميلك في الأكاديمية باستخدام Freelance-Up؟"<br>
+      <small style="color:rgba(240,242,255,.4)">9-10 = Promoter (مروّج) • 7-8 = Passive (محايد) • 0-6 = Detractor (منتقد) — الهدف: قياس مستوى الولاء والرضا العميق</small></div>
+    </div>
+    <div class="reveal d5 survey-q">
+      <div class="q-num">السؤال 3 — Open-ended (سؤال مفتوح)</div>
+      <div class="q-text">"ما هو أكبر تحدٍّ واجهته خلال أول أسبوع، وما الشيء اللي تتمنى لو كان متاح؟"<br>
+      <small style="color:rgba(240,242,255,.4)">الهدف: اكتشاف Pain Points غير متوقعة وأفكار تطوير من واقع تجربة المستخدم الحقيقية</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 13: TASK 6 - AI AUTOMATION ===== -->
+<div class="slide" data-i="15">
+  <div class="slide-bg">
+    <div class="glow" style="width:400px;height:400px;background:var(--purple);bottom:-100px;right:-100px"></div>
+  </div>
+  <div class="s-content">
+    <div class="reveal d1 tag"><span class="n">6</span> التوسع والتطوير المستقبلي</div>
+    <h2 class="reveal d2 s-title">المساعد الذكي — أتمتة المهام المتكررة بالـ AI</h2>
+    
+    <div class="reveal d3 s-desc">
+      <strong style="color:var(--red)">المشكلة:</strong> بعد كل جلسة متابعة، CSM بيقضي 15-20 دقيقة في كتابة الملخص + تحديث البيانات + إنشاء Action Items. مع 30-50 طالب لكل CSM، ده بيستهلك <strong>8-10 ساعات أسبوعياً</strong> في عمل إداري بحت.
+    </div>
+
+    <div class="reveal d4 grid3">
+      <div class="card" style="border-color:rgba(0,214,143,.15)">
+        <div class="card-title" style="color:var(--green)">🎙️ تلخيص تلقائي للجلسات</div>
+        <div class="card-body">أثناء الجلسة (عبر Zoom/Google Meet)، AI بيسجل المحادثة ويحولها لنص. بعد الجلسة مباشرة، بيُنشئ ملخص منظم فيه: النقاط الرئيسية، القرارات المتخذة، Action Items مع تواريخ مستحقة. مبني على GPT-4 + Whisper.</div>
+      </div>
+      <div class="card" style="border-color:rgba(0,207,222,.15)">
+        <div class="card-title" style="color:var(--cyan)">📊 تحديث CRM تلقائي</div>
+        <div class="card-body">الملخص بيُسجَّل تلقائياً في HubSpot تحت ملف الطالب. Health Score بيُحدّث بناءً على البيانات المذكورة في الجلسة. Action Items بتتحول لمهام مجدولة في تقويم CSM — كل ده من غير إدخال يدوي.</div>
+      </div>
+      <div class="card" style="border-color:rgba(245,166,35,.15)">
+        <div class="card-title" style="color:var(--gold)">📈 تقارير أسبوعية آلية</div>
+        <div class="card-body">يوم الأحد، AI بيجمع كل ملخصات الأسبوع ويُنشئ تقرير شامل للأكاديمية فيه: أداء كل طالب، تغيرات Health Score، إنجازات الأسبوع، وتوصيات — تقرير احترافي جاهز بدون أي مجهود يدوي.</div>
+      </div>
+    </div>
+
+    <div class="reveal d5 stat-row" style="margin-top:14px">
+      <div class="stat"><div class="stat-v" style="color:var(--green)">+10h</div><div class="stat-l">ساعات موفرة/أسبوع لكل CSM</div></div>
+      <div class="stat"><div class="stat-v" style="color:var(--cyan)">0%</div><div class="stat-l">أخطاء إدخال بشرية</div></div>
+      <div class="stat"><div class="stat-v" style="color:var(--gold)">فوري</div><div class="stat-l">التقارير جاهزة لحظياً</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 14: AI TOOLS ===== -->
+<div class="slide" data-i="16">
+  <div class="slide-bg">
+    <div class="glow" style="width:400px;height:400px;background:var(--cyan);top:-100px;left:-100px"></div>
+  </div>
+  <div class="s-content">
+    <div class="reveal d1 tag"><span class="n">6</span> أدوات الذكاء الاصطناعي في المنصة</div>
+    <h2 class="reveal d2 s-title">منظومة AI متكاملة لدعم الفريلانسر</h2>
+    
+    <div class="reveal d3 grid2">
+      <div class="card" style="border-color:rgba(67,24,255,.15)">
+        <div class="card-title" style="color:var(--purple-lt)">🤖 AI Pilot — محرك البروبوزالات</div>
+        <div class="card-body">محرك ذكاء اصطناعي مبني على GPT-4 + RAG بيُنشئ بروبوزالات مخصصة لكل مشروع بناءً على مهارات الطالب وبورتفوليو أعماله. بيقلل وقت كتابة البروبوزال من 45 دقيقة لـ 30 ثانية مع زيادة معدل القبول بـ 400%.</div>
+      </div>
+      <div class="card" style="border-color:rgba(0,207,222,.15)">
+        <div class="card-title" style="color:var(--cyan)">🔍 Hybrid Opportunity Tracking</div>
+        <div class="card-body">نظام RSS آلي بيمسح Upwork تلقائياً + مراقبة بشرية للمنصات المحلية (مستقل، خمسات) لضمان تنبيهات فرص آمنة ودقيقة. بيرسل إشعار فوري للطالب لما يلاقي مشروع مناسب لتخصصه.</div>
+      </div>
+      <div class="card" style="border-color:rgba(245,166,35,.15)">
+        <div class="card-title" style="color:var(--gold)">🎭 Tone Matching AI</div>
+        <div class="card-body">نظام بيكيّف لهجة البروبوزال حسب لهجة العميل — لو العميل خليجي، البروبوزال بيكون بلهجة خليجية. لو مصري، بلهجة مصرية. لو رسمي، بالفصحى. ده بيزود معدل القبول لأن العميل بيحس إن الفريلانسر بيفهمه.</div>
+      </div>
+      <div class="card" style="border-color:rgba(0,214,143,.15)">
+        <div class="card-title" style="color:var(--green)">💻 Code Mentor AI</div>
+        <div class="card-body">مراجعة تقنية للأكواد قبل التسليم للعميل. بيكتشف الأخطاء والمشاكل ويقترح تحسينات — ده بيضمن إن الطالب يسلّم شغل بجودة عالية ويحصل على تقييم 5 نجوم، وبالتالي يحمي الـ JSS بتاعه.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== نظام إدارة نجاح الطلاب ===== -->
+<div class="slide" data-i="17">
+  <div class="slide-bg">
+    <div class="glow" style="width:420px;height:420px;background:var(--green);bottom:-180px;left:-40px"></div>
+  </div>
+  <div class="s-content-2col">
+    <div class="s-text-col">
+      <div class="reveal d1 tag"><span class="n">🩺</span> ميزة المنصة</div>
+      <h2 class="reveal d2 s-title">🩺 نظام إدارة نجاح الطلاب<br><small style="font-size:14px;opacity:.5">Success Management System</small></h2>
+      <p class="reveal d3 s-desc">لوحة تحكم إدارية قادرة على رصد أداء الطلاب لحظياً. <strong style="color:var(--green)">منع تعثر الطلاب قبل وقوعه</strong> من خلال "Health Score" يحلل عدد العروض المقدمة، سرعة الاستجابة، ونسبة القبول.</p>
+      <ul class="reveal d4 flist">
+        <li><span class="fd fd-g">🩺</span><div><strong>Health Score Algorithm</strong> — خوارزمية تحلل: عدد العروض الأسبوعية + نسبة القبول + سرعة الرد + جودة المحتوى = درجة صحية من 100</div></li>
+        <li><span class="fd fd-r">🔔</span><div><strong>Early Warning System</strong> — تنبيهات فورية عند انخفاض Health Score تحت 50% مع توصيات إصلاح مخصصة</div></li>
+        <li><span class="fd fd-c">📊</span><div><strong>Comparative Analytics</strong> — مقارنة أداء كل طالب بالمتوسط العام للدفعة لاكتشاف الأنماط</div></li>
+        <li><span class="fd fd-p">📈</span><div><strong>Trend Prediction</strong> — توقع التعثر قبل حدوثه بأسبوع عبر تحليل اتجاهات النشاط</div></li>
+      </ul>
+      <div class="reveal d5 detail-box">
+        <div class="d-card"><div class="d-card-t tech-lbl"><span class="ico">⚙️</span> تقني</div><div class="d-card-b">خوارزمية Weighted Score تجمع 4 مؤشرات بأوزان مختلفة. تُحسب كل 24 ساعة وتُخزن كـ Time Series</div></div>
+        <div class="d-card"><div class="d-card-t biz-lbl"><span class="ico">💼</span> تجاري</div><div class="d-card-b">تقليل معدل تسرب الطلاب بنسبة 40% — كل طالب يُنقذ = إيراد مستمر + قصة نجاح تسويقية</div></div>
+      </div>
+    </div>
+    <div class="s-illust">
+      <div class="il reveal scale-in">
+        <div class="dash-wrap">
+          <div class="dboard">
+            <div class="db-alert">!</div>
+            <div class="db-hdr"><span class="db-t">Student Health Score</span><span class="db-badge badge-green">Active</span></div>
+            <div class="db-gauge">
+              <div class="g-circle" style="background:conic-gradient(var(--green) 0deg,var(--green) 270deg,rgba(255,255,255,.06) 270deg)">
+                <div class="g-inner" style="color:var(--green)">75%</div>
+              </div>
+            </div>
+            <div class="db-bars">
+              <div class="db-bar" style="--h:48px;background:linear-gradient(to top,var(--purple),var(--purple-lt));animation-delay:.15s"></div>
+              <div class="db-bar" style="--h:62px;background:linear-gradient(to top,var(--cyan),#67e8f9);animation-delay:.3s"></div>
+              <div class="db-bar" style="--h:38px;background:linear-gradient(to top,var(--green),#6ee7b7);animation-delay:.45s"></div>
+              <div class="db-bar" style="--h:56px;background:linear-gradient(to top,var(--gold),#fde68a);animation-delay:.6s"></div>
+              <div class="db-bar" style="--h:44px;background:linear-gradient(to top,var(--purple),var(--purple-lt));animation-delay:.75s"></div>
+            </div>
+            <div class="db-row">
+              <div class="db-mini"><div class="db-mini-v" style="color:var(--cyan)">12</div><div class="db-mini-l">عروض</div></div>
+              <div class="db-mini"><div class="db-mini-v" style="color:var(--green)">3</div><div class="db-mini-l">مقبول</div></div>
+              <div class="db-mini"><div class="db-mini-v" style="color:var(--gold)">25%</div><div class="db-mini-l">نسبة قبول</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== تتبع نشاط المنصات ===== -->
+<div class="slide" data-i="18">
+  <div class="slide-bg">
+    <div class="glow" style="width:420px;height:420px;background:var(--cyan);bottom:-160px;right:-60px"></div>
+  </div>
+  <div class="s-content-2col">
+    <div class="s-text-col">
+      <div class="reveal d1 tag"><span class="n">📡</span> ميزة المنصة</div>
+      <h2 class="reveal d2 s-title">📡 تتبع نشاط المنصات<br><small style="font-size:14px;opacity:.5">Platform Activity Tracker</small></h2>
+      <p class="reveal d3 s-desc">مركزية البيانات: الطالب يرى عروضه في <strong style="color:var(--green)">Upwork</strong> و<strong style="color:var(--cyan)">Mostaql</strong> و<strong style="color:var(--gold)">Freelancer</strong> في واجهة واحدة عبر "Smart Cards". كل كارت يحتوي على حالة العرض مع <strong style="color:var(--purple-lt)">"System Note"</strong> — ملاحظة تحليلية تشرح سبب الرفض أو القبول.</p>
+      <ul class="reveal d4 flist">
+        <li><span class="fd fd-g">✅</span><div><strong>Status Badges</strong> — تتبع حي لحالة العروض: <span style="color:var(--green)">مقبول</span> / <span style="color:var(--yellow)">قيد المراجعة</span> / <span style="color:var(--red)">مرفوض</span></div></li>
+        <li><span class="fd fd-r">💡</span><div><strong>System Notes (AI-Powered)</strong> — تحليل ذكي يخبر الطالب بأسباب النتيجة: "عرضك لم يذكر الـ Tech Stack المطلوب"</div></li>
+        <li><span class="fd fd-c">📊</span><div><strong>Progress Bars</strong> — تمثيل بصري لمدى تقدم تنفيذ المشروع المقبول مع تنبيهات Deadlines</div></li>
+        <li><span class="fd fd-y">🔗</span><div><strong>Multi-Platform Aggregation</strong> — جمع بيانات من Upwork, Mostaql, Freelancer في Dashboard واحد</div></li>
+      </ul>
+      <div class="reveal d5 detail-box">
+        <div class="d-card"><div class="d-card-t tech-lbl"><span class="ico">⚙️</span> تقني</div><div class="d-card-b">API Integration + Web Scraping + NLP لاستخراج أسباب الرفض وإنشاء System Note تلقائياً</div></div>
+        <div class="d-card"><div class="d-card-t biz-lbl"><span class="ico">💼</span> تجاري</div><div class="d-card-b">توفير 5 ساعات أسبوعياً من وقت الطالب في التنقل بين المنصات = إنتاجية أعلى</div></div>
+      </div>
+    </div>
+    <div class="s-illust">
+      <div class="il reveal scale-in">
+        <div class="cards-wrap">
+          <div class="fc fc-a">
+            <div class="fc-badge bg"><span class="fc-dot dg"></span>مقبول</div>
+            <div class="fc-t">متجر إلكتروني</div>
+            <div class="fc-d">Upwork — $2,500</div>
+            <div class="fc-note">✓ ذكرت Next.js + Stripe</div>
+            <div class="fc-prog"><div class="fc-prog-f pg"></div></div>
+          </div>
+          <div class="fc fc-p">
+            <div class="fc-badge by"><span class="fc-dot dy"></span>قيد المراجعة</div>
+            <div class="fc-t">لوحة تحكم CRM</div>
+            <div class="fc-d">Mostaql — $1,800</div>
+            <div class="fc-note">⏳ العميل يراجع 3 عروض</div>
+            <div class="fc-prog"><div class="fc-prog-f py"></div></div>
+          </div>
+          <div class="fc fc-r">
+            <div class="fc-badge br"><span class="fc-dot dr"></span>مرفوض</div>
+            <div class="fc-t">تطبيق موبايل</div>
+            <div class="fc-d">Freelancer — $3,200</div>
+            <div class="fc-note">⚠ لم تذكر Flutter في العرض</div>
+            <div class="fc-prog"><div class="fc-prog-f pr"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== محرك AI Pilot ===== -->
+<div class="slide" data-i="19">
+  <div class="slide-bg">
+    <div class="glow" style="width:460px;height:460px;background:var(--purple-lt);top:-140px;left:50%;margin-left:-230px"></div>
+  </div>
+  <div class="s-content-2col">
+    <div class="s-text-col">
+      <div class="reveal d1 tag"><span class="n">🤖</span> ميزة المنصة</div>
+      <h2 class="reveal d2 s-title">🤖 محرك AI Pilot<br><small style="font-size:14px;opacity:.5">AI Proposals Engine</small></h2>
+      <p class="reveal d3 s-desc">حل معضلة <strong style="color:var(--red)">"الـ Proposal الضعيف"</strong>. مساعد ذكي يولّد عروضاً احترافية مخصصة لوصف كل مشروع. يأخذ وصف المشروع + سجل الطالب + أنماط العروض الناجحة ويولّد عرضاً <strong style="color:var(--green)">Personalized</strong> يزيد فرص الفوز بـ <strong style="color:var(--gold)">400%</strong>.</p>
+      <ul class="reveal d4 flist">
+        <li><span class="fd fd-p">🤖</span><div><strong>توليد آلي مخصص</strong> — Proposal مبني على وصف المشروع + مهارات الطالب + Portfolio + أنماط العروض الرابحة</div></li>
+        <li><span class="fd fd-c">⏱️</span><div><strong>توفير الوقت</strong> — تقليل وقت كتابة العرض من 45 دقيقة إلى 30 ثانية مع إمكانية التعديل</div></li>
+        <li><span class="fd fd-g">📈</span><div><strong>رفع نسبة القبول</strong> — محتوى موجه يستخدم الكلمات المفتاحية التي يبحث عنها العملاء</div></li>
+        <li><span class="fd fd-y">🔄</span><div><strong>التعلم المستمر</strong> — المحرك يتعلم من العروض المقبولة والمرفوضة لتحسين الجودة باستمرار</div></li>
+      </ul>
+      <div class="reveal d5 detail-box">
+        <div class="d-card"><div class="d-card-t tech-lbl"><span class="ico">⚙️</span> تقني</div><div class="d-card-b">GPT-4 Fine-tuned + RAG (Retrieval Augmented Generation) + Prompt Engineering متقدم</div></div>
+        <div class="d-card"><div class="d-card-t biz-lbl"><span class="ico">💼</span> تجاري</div><div class="d-card-b">كل عرض مقبول = عمولة. زيادة القبول 4x = مضاعفة إيرادات الأكاديمية</div></div>
+      </div>
+    </div>
+    <div class="s-illust">
+      <div class="il reveal scale-in">
+        <div class="robot-wrap">
+          <div class="cfloat" style="top:8%;right:8%">&lt;AI/&gt;</div>
+          <div class="cfloat" style="bottom:12%;left:6%;animation-delay:1s">GPT-4</div>
+          <div class="cfloat" style="top:48%;left:2%;animation-delay:2s">NLP()</div>
+          <div class="cfloat" style="bottom:8%;right:12%;animation-delay:3s">RAG</div>
+          <div class="rbt">
+            <div class="rbt-h">
+              <div class="rbt-ant"></div>
+              <div class="rbt-g gl"><div class="rbt-eye"></div></div>
+              <div class="rbt-g gr"><div class="rbt-eye"></div></div>
+              <div class="rbt-br"></div>
+              <div class="rbt-m"></div>
+            </div>
+            <div class="rbt-bd">
+              <div class="rbt-cl"></div>
+              <div class="rbt-arm al"></div>
+              <div class="rbt-arm ar"><div class="rbt-pen"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 15: PARTNERSHIPS & BENEFITS ===== -->
+<div class="slide" data-i="20">
+  <div class="slide-bg">
+    <div class="glow" style="width:500px;height:500px;background:var(--pink);top:-200px;right:-100px;opacity:.15"></div>
+    <div class="glow" style="width:400px;height:400px;background:var(--gold);bottom:-150px;left:-100px;opacity:.15"></div>
+  </div>
+  <div class="s-content">
+    <div class="reveal d1 tag"><span class="n">6</span> منظومة الشراكات والمزايا الحصرية</div>
+    <h2 class="reveal d2 s-title">مزايا الفريلانسرز المتميزين + شراكات استراتيجية</h2>
+
+    <div class="reveal d3 s-desc" style="font-size:13px">
+      الفريلانسرز اللي أثبتوا تميزهم وحققوا إنجازات (أكملوا مشاريع ناجحة + حصلوا على تقييمات عالية) بيحصلوا على مزايا حصرية من خلال منظومة شراكات مع شركات ومؤسسات متعددة:
+    </div>
+
+    <div class="reveal d4 grid3">
+      <div class="partner-card">
+        <div class="partner-icon">🏢</div>
+        <div class="partner-title">Tech Space مجاني</div>
+        <div class="partner-desc">
+          الفريلانسر المتميز اللي أكمل مشاريع ناجحة (Gigs) يقدر ياخد مع الإنجازات دي دعم عبارة عن <strong>تك سبيس مجاني</strong> في محافظته أو أقرب مكان ليه. ده عن طريق شراكات مع مساحات العمل المشتركة (Co-working Spaces) في مختلف المناطق. بيئة عمل احترافية بإنترنت سريع وكل المرافق اللي يحتاجها.
+        </div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-icon">🏥</div>
+        <div class="partner-title">دعم طبي وصحي</div>
+        <div class="partner-desc">
+          من خلال شراكات مع شركات ومؤسسات طبية، الفريلانسرز المتميزين بيحصلوا على <strong>دعم طبي</strong> — سواء خصومات على الكشف والعلاج أو تأمين صحي جزئي. لأن صحة الفريلانسر من أولويات المنصة. ده بيخلي الفريلانسر يركز على شغله وهو مطمن.
+        </div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-icon">🤝</div>
+        <div class="partner-title">شراكات استراتيجية متعددة</div>
+        <div class="partner-desc">
+          منظومة شراكات واسعة مع شركات تقنية، أكاديميات تدريب، مساحات عمل، ومؤسسات صحية. الشراكات دي بتوفر موارد إضافية للفريلانسرز: من أدوات برمجية مجانية لدورات تدريبية متقدمة لفرص عمل حصرية — كل ده عشان يبني منظومة دعم كاملة حوالين الفريلانسر.
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d5 highlight-box gold" style="margin-top:14px">
+      <div class="card-title" style="color:var(--gold)">🏆 شروط الحصول على المزايا الحصرية</div>
+      <div class="card-body" style="font-size:12px">
+        الفريلانسر لازم يكون في شريحة <strong>Tech-Touch</strong> (Health Score فوق 75%) + أكمل على الأقل 3 مشاريع ناجحة بتقييم 4.5+ نجوم. المزايا بتتفعل تلقائياً في حسابه على المنصة وبيقدر يختار أقرب تك سبيس ليه ويحجز من خلال المنصة مباشرة.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== صندوق النمو ===== -->
+<div class="slide" data-i="21">
+  <div class="slide-bg">
+    <div class="glow" style="width:400px;height:400px;background:var(--gold);top:-180px;right:-40px"></div>
+  </div>
+  <div class="s-content-2col">
+    <div class="s-text-col">
+      <div class="reveal d1 tag"><span class="n">💰</span> ميزة المنصة</div>
+      <h2 class="reveal d2 s-title">💰 صندوق النمو<br><small style="font-size:14px;opacity:.5">Growth Fund — Gamification Economy</small></h2>
+      <p class="reveal d3 s-desc">نظام <strong style="color:var(--gold)">Gamification</strong> يحول مجهود الطالب إلى عملة رقمية. كل عرض أو مشروع يمنحه نقاطاً تُستبدل بتمويل حقيقي <strong style="color:var(--green)">(Financial Aid)</strong> لشراء Connects واشتراكات المنصات المدفوعة.</p>
+      <ul class="reveal d4 flist">
+        <li><span class="fd fd-y">🏆</span><div><strong>نظام النقاط</strong> — +10 لكل عرض، +50 للمقبول، +100 لإنجاز مشروع، +20 للنشاط اليومي المتواصل</div></li>
+        <li><span class="fd fd-g">💰</span><div><strong>تمويل حقيقي</strong> — 500 نقطة = 10 Connects على Upwork، 1000 نقطة = اشتراك شهري Freelancer Plus</div></li>
+        <li><span class="fd fd-p">📉</span><div><strong>تقليل العبء المادي</strong> — إزالة الحاجز المادي عن الطلاب المتميزين — الالتزام يُكافأ بتمويل</div></li>
+        <li><span class="fd fd-c">🏅</span><div><strong>Leaderboard تنافسي</strong> — ترتيب أسبوعي وشهري يخلق روح المنافسة</div></li>
+      </ul>
+      <div class="reveal d5 detail-box">
+        <div class="d-card"><div class="d-card-t tech-lbl"><span class="ico">⚙️</span> تقني</div><div class="d-card-b">Event-driven Architecture: كل حدث يُطلق Event يحسب النقاط عبر Rules Engine مع Anti-fraud</div></div>
+        <div class="d-card"><div class="d-card-t biz-lbl"><span class="ico">💼</span> تجاري</div><div class="d-card-b">زيادة نشاط الطلاب 3x = سمعة أقوى للأكاديمية + معدل تجديد اشتراك 90%</div></div>
+      </div>
+    </div>
+    <div class="s-illust">
+      <div class="il reveal scale-in">
+        <div class="chest-wrap">
+          <div class="sprk" style="width:12px;height:12px;top:60px;left:18%;animation-delay:0s"></div>
+          <div class="sprk" style="width:9px;height:9px;top:95px;right:12%;animation-delay:.7s"></div>
+          <div class="sprk" style="width:14px;height:14px;top:50px;right:28%;animation-delay:1.4s"></div>
+          <div class="tch">
+            <div class="tch-coins"><div class="coin">$</div><div class="coin">$</div><div class="coin">$</div></div>
+            <div class="tch-lid"><div class="tch-lock"></div></div>
+            <div class="tch-body"><div class="tch-band"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== شريك النجاح والمجتمع ===== -->
+<div class="slide" data-i="22">
+  <div class="slide-bg">
+    <div class="glow" style="width:440px;height:440px;background:var(--pink);top:-150px;left:-60px"></div>
+  </div>
+  <div class="s-content-2col">
+    <div class="s-text-col">
+      <div class="reveal d1 tag"><span class="n">🤝</span> ميزة المنصة</div>
+      <h2 class="reveal d2 s-title">🤝 شريك النجاح والمجتمع<br><small style="font-size:14px;opacity:.5">Success Partner — Team Building</small></h2>
+      <p class="reveal d3 s-desc">حل مشكلة <strong style="color:var(--red)">"المشاريع الكبيرة"</strong> التي يعجز عنها الفريلانسر الفردي. بيئة داخلية للبحث عن شركاء تخصصيين لتكوين <strong style="color:var(--purple-lt)">فرق عمل (Mini-Agencies)</strong> ومنافسة المحترفين.</p>
+      <ul class="reveal d4 flist">
+        <li><span class="fd fd-p">🔍</span><div><strong>Smart Matching</strong> — خوارزمية مطابقة ذكية تقترح الشريك المثالي بناءً على المهارات + التقييم + التوفر</div></li>
+        <li><span class="fd fd-p">👥</span><div><strong>Mini-Agency Builder</strong> — أداة لتكوين فريق مؤقت أو دائم مع توزيع المهام والأرباح</div></li>
+        <li><span class="fd fd-g">📋</span><div><strong>Shared Workspace</strong> — Chat + Task Board + ملفات مشتركة داخل المنصة</div></li>
+        <li><span class="fd fd-y">⭐</span><div><strong>Team Rating</strong> — تقييم الفريق ككيان واحد يبني سمعة جماعية</div></li>
+      </ul>
+      <div class="reveal d5 detail-box">
+        <div class="d-card"><div class="d-card-t tech-lbl"><span class="ico">⚙️</span> تقني</div><div class="d-card-b">Matching Algorithm بـ Cosine Similarity بين Skills Vectors + Socket.IO للتواصل اللحظي</div></div>
+        <div class="d-card"><div class="d-card-t biz-lbl"><span class="ico">💼</span> تجاري</div><div class="d-card-b">فتح سوق المشاريع $5K+ — عمولة أعلى للأكاديمية من المشاريع الكبيرة</div></div>
+      </div>
+    </div>
+    <div class="s-illust">
+      <div class="il reveal scale-in">
+        <div class="team-wrap">
+          <div class="team-circle">
+            <div class="team-node">💻</div>
+            <div class="team-node">🎨</div>
+            <div class="team-node">📱</div>
+            <div class="team-node">📊</div>
+          </div>
+          <div class="team-center">🤝</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== جسر الدعم الفوري ===== -->
+<div class="slide" data-i="23">
+  <div class="slide-bg">
+    <div class="glow" style="width:420px;height:420px;background:var(--orange);bottom:-160px;right:-60px"></div>
+  </div>
+  <div class="s-content-2col">
+    <div class="s-text-col">
+      <div class="reveal d1 tag"><span class="n">🔔</span> ميزة المنصة</div>
+      <h2 class="reveal d2 s-title">🔔 جسر الدعم الفوري<br><small style="font-size:14px;opacity:.5">Admin-Student Bridge</small></h2>
+      <p class="reveal d3 s-desc">نظام إشعارات ذكي <strong style="color:var(--orange)">(Smart Push Notifications)</strong>. عندما يُرفض عرض، يرسل النظام تنبيهات تحتوي على <strong style="color:var(--cyan)">نصائح توجيهية</strong> ودعوات لجلسات دعم فوري. <strong style="color:var(--green)">لا يبقى طالب وحيداً أمام الرفض</strong>.</p>
+      <ul class="reveal d4 flist">
+        <li><span class="fd fd-r">🔔</span><div><strong>Smart Notifications</strong> — إشعارات مخصصة: رفض عرض → نصيحة تحسين، سلسلة رفض → دعوة جلسة دعم</div></li>
+        <li><span class="fd fd-g">💬</span><div><strong>1-on-1 Support Sessions</strong> — حجز جلسات دعم فورية مع مدربي الأكاديمية</div></li>
+        <li><span class="fd fd-p">📝</span><div><strong>Action Plans</strong> — النظام يولّد خطة عمل مخصصة: "قدّم 3 عروض هذا الأسبوع في مجال React"</div></li>
+        <li><span class="fd fd-c">📊</span><div><strong>Feedback Loop</strong> — كل جلسة دعم تُسجّل نتائجها وتُحلل لتحسين النظام</div></li>
+      </ul>
+      <div class="reveal d5 detail-box">
+        <div class="d-card"><div class="d-card-t tech-lbl"><span class="ico">⚙️</span> تقني</div><div class="d-card-b">Firebase Cloud Messaging + In-app Notifications + Rules Engine لتحديد نوع وتوقيت كل إشعار</div></div>
+        <div class="d-card"><div class="d-card-t biz-lbl"><span class="ico">💼</span> تجاري</div><div class="d-card-b">تحويل كل رفض لفرصة تعلم = رضا 95% + معدل تجديد اشتراك 60%↑</div></div>
+      </div>
+    </div>
+    <div class="s-illust">
+      <div class="il reveal scale-in">
+        <div class="bell-wrap">
+          <div class="bell-wave"></div>
+          <div class="bell-wave"></div>
+          <div class="bell-wave"></div>
+          <div class="bell-main">
+            <div class="bell-top"></div>
+            <div class="bell-body"></div>
+            <div class="bell-clap"></div>
+          </div>
+          <div class="notif-card" style="top:10%;right:0;animation:fcF 4s ease-in-out infinite">⚠️ عرضك رُفض — <span style="color:var(--cyan)">اضغط للنصيحة</span></div>
+          <div class="notif-card" style="bottom:15%;left:-10%;animation:fcF 4s ease-in-out infinite 1.5s">📅 جلسة دعم متاحة <span style="color:var(--green)">الآن</span></div>
+          <div class="notif-card" style="top:55%;right:-5%;animation:fcF 4s ease-in-out infinite 3s">🎯 خطة عمل جديدة <span style="color:var(--gold)">جاهزة</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== مقترحات لتطوير المنصة ===== -->
+<div class="slide" data-i="24">
+  <div class="slide-bg">
+    <div class="glow" style="width:480px;height:480px;background:var(--purple);top:-120px;left:50%;margin-left:-240px"></div>
+  </div>
+  <div class="s-content-2col">
+    <div class="s-text-col" style="flex:1">
+      <div class="reveal d1 tag"><span class="n">💡</span> أفكار إبداعية إضافية</div>
+      <h2 class="reveal d2 s-title">مقترحات لتطوير المنصة</h2>
+      <p class="reveal d3 s-desc">أفكار مبتكرة لجعل Freelance-Up أكثر ذكاءً وجذباً للأكاديميات الكبرى:</p>
+      <div class="reveal d4 ideas-grid">
+        <div class="idea-item"><span class="idea-ico">🎙️</span><div><strong>AI Mock Interviews</strong> — محاكاة مقابلات العملاء بالذكاء الاصطناعي لتدريب الطالب على التفاوض</div></div>
+        <div class="idea-item"><span class="idea-ico">🌍</span><div><strong>Marketplace داخلي</strong> — سوق يتيح لأكاديميات مختلفة التعاون وتبادل الطلاب المتميزين</div></div>
+        <div class="idea-item"><span class="idea-ico">📜</span><div><strong>Portfolio Builder</strong> — أداة AI تبني Portfolio احترافي تلقائياً من المشاريع المنجزة</div></div>
+        <div class="idea-item"><span class="idea-ico">🎯</span><div><strong>Project Recommender</strong> — اقتراح مشاريع مناسبة بناءً على المهارات والمستوى</div></div>
+        <div class="idea-item"><span class="idea-ico">📊</span><div><strong>Revenue Dashboard</strong> — لوحة إيرادات للأكاديمية تعرض ROI لكل طالب</div></div>
+        <div class="idea-item"><span class="idea-ico">🏆</span><div><strong>Certification System</strong> — شهادات "Freelance Ready" عند تحقيق أهداف محددة</div></div>
+      </div>
+    </div>
+    <div class="s-illust">
+      <div class="il reveal scale-in">
+        <div class="idea-wrap">
+          <div class="idea-spark" style="top:5%;left:20%;animation-delay:0s">💡</div>
+          <div class="idea-spark" style="top:15%;right:15%;animation-delay:.5s">⚡</div>
+          <div class="idea-spark" style="bottom:25%;left:10%;animation-delay:1s">🌟</div>
+          <div class="idea-spark" style="bottom:10%;right:20%;animation-delay:1.5s">✨</div>
+          <div class="bulb">
+            <div class="bulb-glass"><div class="bulb-filament"></div></div>
+            <div class="bulb-base"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 16: TASK 7 - FINAL PITCH ===== -->
+<div class="slide" data-i="25">
+  <div class="slide-bg">
+    <div class="glow" style="width:500px;height:500px;background:var(--gold);top:-150px;left:-100px;opacity:.2"></div>
+    <div class="glow" style="width:400px;height:400px;background:var(--purple);bottom:-150px;right:-100px"></div>
+  </div>
+  <div class="s-content">
+    <div class="reveal d1 tag"><span class="n">7</span> العرض النهائي — The Final Pitch</div>
+    <h2 class="reveal d2 s-title">من Discovery إلى Renewal — العرض للـ CEO</h2>
+    
+    <div class="reveal d3 highlight-box red">
+      <div class="card-title" style="color:var(--red)">🎯 المشكلة اللي بنحلها</div>
+      <div class="card-body" style="font-size:13px">
+        70% من خريجي الأكاديميات التقنية بيفشلوا في الحصول على أول مشروع حر خلال 3 أشهر — مش بسبب ضعف المهارات التقنية، بل بسبب غياب مهارات البيع والتسويق الذاتي: كتابة البروبوزالات، التسعير، إدارة المنصات.
+      </div>
+    </div>
+
+    <div class="reveal d4 flow-arrow" style="margin:14px 0">
+      <div class="flow-step">🔍 Discovery<br><small>تسليم سلس</small></div>
+      <span class="arrow-icon">←</span>
+      <div class="flow-step">📋 Onboarding<br><small>Sprint 7 أيام</small></div>
+      <span class="arrow-icon">←</span>
+      <div class="flow-step">⚡ Aha! Moment<br><small>أول رد</small></div>
+      <span class="arrow-icon">←</span>
+      <div class="flow-step">🚀 Adoption<br><small>دخل منتظم</small></div>
+      <span class="arrow-icon">←</span>
+      <div class="flow-step active">🔄 Renewal<br><small>ROI مثبت</small></div>
+    </div>
+
+    <div class="reveal d5 stat-row">
+      <div class="stat"><div class="stat-v" style="color:var(--green)">90→21</div><div class="stat-l">يوم — Time-to-First-Project</div></div>
+      <div class="stat"><div class="stat-v" style="color:var(--cyan)">5→20%</div><div class="stat-l">Reply Rate</div></div>
+      <div class="stat"><div class="stat-v" style="color:var(--gold)">85%+</div><div class="stat-l">معدل تجديد الأكاديميات</div></div>
+    </div>
+
+    <div class="reveal d6 highlight-box green" style="text-align:center;margin-top:10px">
+      <div style="font-size:16px;font-weight:900;color:var(--green);margin-bottom:8px">الخلاصة</div>
+      <div class="card-body" style="font-size:14px;color:rgba(240,242,255,.75)">
+        Freelance-Up مش مجرد أداة — دي الجسر بين التعليم والعمل. ومع استراتيجية Customer Success المتكاملة، بنضمن إن كل أكاديمية تحقق عائد ملموس على استثمارها، وكل طالب يحقق حلمه في بناء مسيرة مهنية مستقلة ومستدامة.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 17: CLOSING ===== -->
+<div class="slide" data-i="26">
+  <div class="slide-bg">
+    <div class="glow" style="width:600px;height:600px;background:var(--purple);top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+  </div>
+  <div class="s-content" style="text-align:center">
+    <div class="reveal d1" style="font-size:60px;margin-bottom:20px">🚀</div>
+    <h1 class="reveal d2 hero-t">Freelance-<span class="hl">Up</span></h1>
+    <p class="reveal d3 hero-sub" style="margin:0 auto 24px;max-width:500px">
+      الجسر بين التعليم والعمل الحر<br>
+      <span style="color:var(--cyan)">Customer Success Blueprint</span>
+    </p>
+    <div class="reveal d4" style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:20px">
+      <span class="badge badge-purple" style="font-size:13px;padding:8px 20px">🎯 رؤية استراتيجية واضحة</span>
+      <span class="badge badge-green" style="font-size:13px;padding:8px 20px">🤖 ذكاء اصطناعي متقدم</span>
+      <span class="badge badge-gold" style="font-size:13px;padding:8px 20px">📈 نتائج قابلة للقياس</span>
+      <span class="badge badge-cyan" style="font-size:13px;padding:8px 20px">🤝 منظومة شراكات متكاملة</span>
+    </div>
+    <div class="reveal d5" style="margin-top:30px;font-size:14px;color:rgba(240,242,255,.35)">
+      شكراً لوقتكم واهتمامكم ❤️
+    </div>
+  </div>
+</div>
+
+</div><!-- end deck -->
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <button class="nb" id="prev" disabled>→</button>
+  <div class="dots" id="dots"></div>
+  <span class="ctr" id="ctr">1 / 18</span>
+  <button class="nb" id="next">←</button>
+</nav>
+
+<script>
+const slides=document.querySelectorAll('.slide'),
+      dots=document.getElementById('dots'),
+      ctr=document.getElementById('ctr'),
+      pbar=document.getElementById('pbar'),
+      prev=document.getElementById('prev'),
+      next=document.getElementById('next');
+let cur=0;const total=slides.length;
+
+slides.forEach((_,i)=>{const d=document.createElement('button');d.className='dot'+(i===0?' on':'');d.onclick=()=>go(i);dots.appendChild(d)});
+
+function go(i){
+  if(i<0||i>=total)return;
+  slides[cur].classList.remove('current');
+  document.querySelectorAll('.dot')[cur].classList.remove('on');
+  cur=i;
+  slides[cur].classList.add('current');
+  document.querySelectorAll('.dot')[cur].classList.add('on');
+  ctr.textContent=`${cur+1} / ${total}`;
+  pbar.style.width=`${((cur+1)/total)*100}%`;
+  prev.disabled=cur===0;next.disabled=cur===total-1;
+}
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' ')go(cur+1);else if(e.key==='ArrowRight')go(cur-1)});
+let tx=0;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>50){d>0?go(cur+1):go(cur-1)}});
+go(0);
+</script>
+</body>
+</html>
